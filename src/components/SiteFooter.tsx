@@ -5,7 +5,7 @@ export default function SiteFooter() {
     <footer className="border-t border-[var(--card-border)] py-8 px-6">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 sm:flex-row">
         <Link href="/" className="flex items-center gap-2">
-          <img src="/logo.png" alt="Finsava" className="h-5 w-5" />
+          <img src="/logo-dark.svg" alt="Finsava" className="h-5 w-5" />
           <span className="font-semibold">Finsava</span>
         </Link>
         <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">

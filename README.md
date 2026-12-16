@@ -9,6 +9,16 @@ npm run build
 npm run verify:demo  # type-checks and sanity-checks the Strategy Lab demo
 ```
 
+## The logo
+
+The drawing lives in the app's repository (`frontend/src/lib/brand-mark.json`)
+and is never redrawn here. Copy a changed logo over from `frontend/public/`.
+
+- `logo.png`: the app's emails load it from this site. Keep its name and path.
+- `logo-dark.svg`: the same drawing in its dark-mode greens, for these pages.
+- `favicon.svg`: the app's `logo.svg`.
+- `icon-192.png`, `apple-touch-icon.png`: browser tab and iPhone home screen.
+
 ## The waitlist
 
 **This site has no database.** A signup is forwarded to the Finsava app,

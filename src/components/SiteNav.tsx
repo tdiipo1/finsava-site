@@ -17,7 +17,7 @@ export default function SiteNav({ current }: { current?: string }) {
     <nav className="fixed top-0 left-0 right-0 z-50 border-b border-[var(--card-border)] bg-[var(--background)]/80 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <Link href="/" className="flex items-center gap-2">
-          <img src="/logo.png" alt="Finsava" className="h-7 w-7" />
+          <img src="/logo-dark.svg" alt="Finsava" className="h-7 w-7" />
           <span className="text-xl font-bold">Finsava</span>
         </Link>
 
