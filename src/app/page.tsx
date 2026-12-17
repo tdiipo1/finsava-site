@@ -1,424 +1,331 @@
-import SocialProof from "@/components/SocialProof";
-import WaitlistSection from "@/components/WaitlistSection";
-import SiteNav from "@/components/SiteNav";
-import SiteFooter from "@/components/SiteFooter";
+import type { Metadata } from "next";
 import Link from "next/link";
-import { ComparisonTable } from "@/components/ComparisonTable";
+import AppPicture from "@/components/AppPicture";
+import SiteFooter from "@/components/SiteFooter";
+import SiteNav from "@/components/SiteNav";
+import WaitlistSection from "@/components/WaitlistSection";
 import { getLatestPosts } from "@/lib/blog-posts";
 
-export default async function Home() {
+const title = "Finsava: See When You Can Retire and Where Your Money Goes";
+const description =
+  "Finsava brings your accounts together, shows you where your money goes, and tells you in plain English whether you are on track to retire. Free to use, or $9.99 a month for Pro.";
+
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical: "/" },
+  openGraph: { title, description, type: "website", siteName: "Finsava", url: "/" },
+  twitter: { card: "summary_large_image", title, description },
+};
+
+type Plan = "Free" | "Pro";
+
+/** What each line says the app does is checked against the app; its plan against the app's PRO_MODULES. */
+const ALSO: { name: string; plan: Plan; what: string }[] = [
+  { name: "Investments", plan: "Pro", what: "Your holdings, gains and dividends from every brokerage, together." },
+  { name: "Savings goals", plan: "Pro", what: "A target, a date, and whether you are on pace." },
+  { name: "Health score", plan: "Free", what: "One score for your saving, spending and emergency fund." },
+  { name: "Unusual spending", plan: "Free", what: "A heads-up when a category runs well above your normal." },
+  { name: "Trips", plan: "Free", what: "What each trip really cost, by day and by category." },
+  { name: "Reimbursements", plan: "Free", what: "What work owes you, tracked until it is paid back." },
+  { name: "Sharing", plan: "Free", what: "Give a partner access to view, or to view and edit." },
+  { name: "Other currencies", plan: "Pro", what: "Accounts in 18 currencies, shown in the one you choose." },
+];
+
+const STEPS = [
+  { title: "Get your invite", text: "Join the waitlist with your email. We write to you when your place opens." },
+  { title: "Connect your accounts", text: "Link your banks, cards and investments, or upload a file from your bank." },
+  { title: "See where you stand", text: "Your spending is sorted for you, and your retirement date is ready to explore." },
+];
+
+const PROMISES = [
+  { title: "We never sell your data", text: "Subscriptions pay for Finsava. There are no ads, and your information is not for sale." },
+  { title: "We cannot move your money", text: "Finsava reads your balances and transactions. It has no way to make a payment or a transfer." },
+  { title: "We never see your bank password", text: "You sign in through Plaid or SimpleFin, the services that make the connection, not through us." },
+  { title: "You can leave at any time", text: "Download your data or delete your account yourself, from Settings." },
+];
+
+const QUESTIONS = [
+  { q: "Will it work with my bank?", a: "Most likely. Pro connects through Plaid, which covers more than 12,000 banks and card companies. The free plan connects through SimpleFin, a separate service that charges its own small fee. With either plan you can upload a file from your bank instead." },
+  { q: "How sure can I be about the retirement date?", a: "It is an estimate, not a promise. Finsava plays your plan out 1,000 times, through good markets and bad ones, or replays real markets back to 1871. You see the whole range of results and the chance of success, not a single hopeful number." },
+  { q: "Is this financial advice?", a: "No. Finsava is for information and education. For advice about your own situation, speak to a licensed advisor." },
+  { q: "When can I start?", a: "Finsava is invite-only for now. We invite people from the waitlist in waves. Every invite includes 14 days of Pro, with no credit card." },
+];
+
+const primary = "inline-block rounded-xl bg-[var(--primary)] px-7 py-3.5 text-center text-base font-semibold text-white transition-colors hover:bg-blue-600";
+const secondary = "inline-block rounded-xl border border-[var(--card-border)] px-7 py-3.5 text-center text-base font-medium transition-colors hover:border-[var(--muted)]";
+const section = "border-t border-[var(--card-border)] py-16 sm:py-28";
+/** The same measure and gutters as SiteNav, so the page starts under the logo. */
+const measure = "mx-auto max-w-6xl px-6";
+const heading = "text-3xl font-semibold tracking-tight sm:text-4xl";
+
+export default function Home() {
   const latestPosts = getLatestPosts(2);
   return (
     <div className="min-h-screen">
       <SiteNav />
 
-      {/* Hero */}
-      <section className="relative flex min-h-screen flex-col items-center px-6 pt-20 text-center">
-        <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute left-1/2 top-1/3 -translate-x-1/2 -translate-y-1/2 h-[500px] w-[800px] rounded-full bg-blue-500/10 blur-[120px]" />
-        </div>
-        <div aria-hidden className="flex-1" />
-        <div className="relative z-10 max-w-3xl">
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[var(--card-border)] bg-[var(--card)] px-4 py-1.5 text-sm text-[var(--muted)]">
-            <span className="inline-block h-2 w-2 rounded-full bg-[var(--income)]" />
-            5 withdrawal strategies &middot; Market data back to 1871 &middot; Privacy-first
+      <main>
+        {/* Hero */}
+        <section className="pb-16 pt-28 sm:pb-28 sm:pt-40">
+          <div className={`${measure} grid items-center gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16`}>
+            <div>
+              <h1 className="text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl xl:text-6xl">
+                <span className="block text-balance">See when you can retire.</span>
+                <span className="block text-balance">Know what you can spend today.</span>
+              </h1>
+              <p className="mt-6 max-w-lg text-lg leading-relaxed text-[var(--muted)]">
+                Finsava brings your accounts together, shows you where your money goes, and tells
+                you in plain English whether you are on track.
+              </p>
+              <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+                <a href="#waitlist" className={primary}>Join the Waitlist</a>
+                <Link href="/demo" className={secondary}>Try the Demo</Link>
+              </div>
+              <p className="mt-6 text-sm leading-relaxed text-[var(--muted)]">
+                Free to use, or $9.99 a month for Pro.
+                <br />
+                Invites go out in waves, each with 14 days of Pro and no credit card.
+              </p>
+            </div>
+            <figure>
+              <AppPicture
+                eager
+                alt="Finsava's retirement screen. It reads: You are on track to retire in 21 years, in 2047, with $1,800,000 in today's dollars. A chart beneath shows savings growing in strong, typical and weak markets."
+                wide={{ src: "/app/retire.webp", width: 1400, height: 1140 }}
+                phone={{ src: "/app/retire-phone.webp", width: 760, height: 1110 }}
+              />
+              <figcaption className="mt-3 text-sm text-[var(--muted)]">Finsava, with sample data.</figcaption>
+            </figure>
           </div>
-          <h1 className="text-5xl font-bold leading-tight tracking-tight sm:text-6xl lg:text-7xl">
-            See whether your savings will actually
-            <br />
-            <span className="bg-gradient-to-r from-blue-400 to-blue-600 bg-clip-text text-transparent">
-              last as long as you do.
-            </span>
-          </h1>
-          <p className="mx-auto mt-6 max-w-xl text-lg text-[var(--muted)] leading-relaxed">
-            Finsava projects your retirement against every market since 1871 &mdash;
-            including the crashes &mdash; so you find out how much you can safely
-            spend, and for how long. It reads your real accounts, so the answer
-            reflects your actual life. Free to start, Pro from $9.99/mo.
-          </p>
-          <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
-            <a
-              href="#waitlist"
-              className="rounded-xl bg-[var(--primary)] px-8 py-3.5 text-base font-semibold text-white shadow-lg shadow-blue-500/25 hover:bg-blue-600 transition-colors"
-            >
-              Join the Waitlist
-            </a>
-            <Link
-              href="/demo#strategy-lab"
-              className="rounded-xl border border-[var(--card-border)] bg-[var(--card)] px-8 py-3.5 text-base font-medium text-[var(--foreground)] hover:border-[var(--muted)] transition-colors"
-            >
-              Try the Strategy Lab in the live demo
+        </section>
+
+        {/* What it answers */}
+        <section id="features" className={section}>
+          <div className={measure}>
+            <h2 className={`max-w-2xl ${heading}`}>The questions you actually have about your money</h2>
+            <div className="mt-12 space-y-16 sm:mt-16 sm:space-y-32">
+              <Answer
+                plan="Pro"
+                question="When can I retire?"
+                picture={<AppPicture className="mx-auto max-w-[380px]" alt="Three sliders: total portfolio, annual expenses and savings rate." wide={{ src: "/app/change.webp", width: 760, height: 820 }} />}
+              >
+                <p>You get a year, an amount, and how likely you are to get there.</p>
+                <p>
+                  Then ask what would change it. Save a little more, spend a little less, retire
+                  somewhere cheaper, add Social Security or a child. The date moves as you do.
+                </p>
+              </Answer>
+              <Answer
+                flip
+                plan="Free"
+                question="Where does it all go?"
+                picture={<AppPicture alt="Income, expenses and what is left for the month, above a chart of income against expenses for each month of the year." wide={{ src: "/app/spending.webp", width: 1370, height: 1080 }} phone={{ src: "/app/spending-phone.webp", width: 760, height: 1240 }} />}
+              >
+                <p>Every account in one place, with each purchase sorted into a category for you.</p>
+                <p>If one lands in the wrong place, correct it once. Finsava remembers the next time.</p>
+              </Answer>
+              <Answer
+                plan="Free"
+                question="Can I afford it this month?"
+                picture={<AppPicture alt="A budget list showing what was spent against the limit for shopping, groceries, travel, dining and more. Shopping is over its limit, in red." wide={{ src: "/app/budget.webp", width: 1370, height: 720 }} phone={{ src: "/app/budget-phone.webp", width: 760, height: 730 }} />}
+              >
+                <p>Set a limit for the things that matter. See what is left, and what is running over, while there is still time to do something about it.</p>
+                <p>Not sure where to set them? Finsava suggests limits from what you normally spend.</p>
+              </Answer>
+              <Answer
+                flip
+                plan="Pro"
+                question="What am I still paying for?"
+                picture={<AppPicture alt="A list of subscriptions with what each one costs per charge and per year, and when it is next due." wide={{ src: "/app/subscriptions.webp", width: 1370, height: 890 }} phone={{ src: "/app/subscriptions-phone.webp", width: 760, height: 840 }} />}
+              >
+                <p>Finsava finds your subscriptions and regular bills, and adds up what each one costs you in a year.</p>
+                <p>You see what is due next, and when a price has gone up.</p>
+              </Answer>
+              <Answer
+                plan="Pro"
+                question="What am I worth?"
+                picture={<AppPicture alt="Net worth, assets, liabilities and cash, above a bar showing how much is in cash, property, investments and vehicles." wide={{ src: "/app/networth.webp", width: 1370, height: 1160 }} phone={{ src: "/app/networth-phone.webp", width: 760, height: 1120 }} />}
+              >
+                <p>Your home, savings, investments and loans, in one number.</p>
+                <p>Finsava keeps it up to date as your balances change, so you can watch it grow.</p>
+              </Answer>
+            </div>
+          </div>
+        </section>
+
+        {/* AI Assistant */}
+        <section className={section}>
+          <div className={`${measure} grid gap-10 lg:grid-cols-2 lg:gap-20`}>
+            <div>
+              <h2 className={heading}>Or just ask</h2>
+              <p className="mt-5 max-w-md text-lg leading-relaxed text-[var(--muted)]">
+                The AI Assistant answers from your own accounts, in your own words. It can suggest
+                changes to your budget, and nothing changes until you say yes.
+              </p>
+              <p className="mt-5 text-sm text-[var(--muted)]">
+                Included in Pro. For information and education only.
+              </p>
+            </div>
+            <ul className="divide-y divide-[var(--card-border)] border-y border-[var(--card-border)] text-lg">
+              {["How much did we spend on travel this year?", "Why was last month so expensive?", "Where could I find another $300 a month?"].map((q) => (
+                <li key={q} className="py-5">&ldquo;{q}&rdquo;</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* Also included */}
+        <section className={section}>
+          <div className={measure}>
+            <h2 className={heading}>Also included</h2>
+            <dl className="mt-10 grid gap-x-12 gap-y-6 sm:mt-12 sm:grid-cols-2 sm:gap-y-10 lg:grid-cols-4">
+              {ALSO.map((f) => (
+                <div key={f.name}>
+                  <dt className="font-semibold">{f.name} <PlanTag plan={f.plan} /></dt>
+                  <dd className="mt-2 text-[var(--muted)] leading-relaxed">{f.what}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+
+        {/* How it works */}
+        <section id="how-it-works" className={section}>
+          <div className={measure}>
+            <h2 className={heading}>How it works</h2>
+            <ol className="mt-12 grid gap-10 sm:grid-cols-3 sm:gap-12">
+              {STEPS.map((s, i) => (
+                <li key={s.title} className="border-t border-[var(--card-border)] pt-6">
+                  <p className="text-sm text-[var(--muted)]">Step {i + 1}</p>
+                  <h3 className="mt-2 text-xl font-semibold">{s.title}</h3>
+                  <p className="mt-2 text-[var(--muted)] leading-relaxed">{s.text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {/* Pricing */}
+        <section className={section}>
+          <div className={measure}>
+            <h2 className={heading}>Start free. Upgrade if it earns it.</h2>
+            <div className="mt-12 grid gap-6 md:grid-cols-2">
+              <PlanCard name="Free" price="$0" note="For as long as you like.">
+                See your spending, set budgets, connect your banks and keep track of trips and
+                reimbursements.
+              </PlanCard>
+              <PlanCard name="Pro" price="$9.99" per="a month" note="Cancel any time.">
+                Everything in Free, plus your retirement plan, net worth, investments,
+                subscriptions, savings goals and the AI Assistant.
+              </PlanCard>
+            </div>
+            <Link href="/pricing" className="mt-8 inline-block text-[var(--primary)] hover:underline">
+              See everything in each plan &rarr;
             </Link>
           </div>
-          <p className="mt-6 text-sm text-[var(--muted)]">
-            Finsava is in a closed pilot &mdash; join the waitlist and we&apos;ll send invites in
-            waves. Every invite starts with a 14-day free trial of Pro.
-          </p>
-        </div>
-        {/* Centres the hero, and keeps room for SocialProof, which is pulled up into it. */}
-        <div aria-hidden className="min-h-20 flex-1" />
-      </section>
+        </section>
 
-      {/* Social Proof */}
-      <SocialProof />
-
-      {/* Features */}
-      <section id="features" className="py-24 px-6">
-        <div className="mx-auto max-w-6xl">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl font-bold sm:text-4xl">Everything you need, nothing you don&apos;t</h2>
-            <p className="mt-4 text-[var(--muted)] text-lg">Turn on what you need, hide the rest.</p>
-          </div>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            <FeatureCard
-              icon="🤖"
-              title="AI Assistant"
-              description="Chat with an AI that analyzes your actual spending, suggests budget adjustments, and applies changes in one click. Powered by Claude AI."
-              disclaimer="AI features are for informational and educational purposes only."
-            />
-            <FeatureCard
-              icon="🔥"
-              title="FIRE Planning Lab"
-              description="5 withdrawal strategies compared head-to-head, goal-based recommender, retirement spending smile, Social Security modeling, and historical backtesting from 1871. Connected to your real bank data."
-            />
-            <FeatureCard
-              icon="🧠"
-              title="Smart Categorization"
-              description="5-level smart cascade: exact match, fuzzy matching, personalized learning, AI resolve, and manual review. Gets smarter as you use it."
-            />
-            <FeatureCard
-              icon="📊"
-              title="Anomaly Detection"
-              description="Modified Z-score on trailing 12-month category spending catches overspending before it becomes a problem."
-            />
-            <FeatureCard
-              icon="💯"
-              title="Financial Health Score"
-              description="Composite 0-100 index from savings rate, budget adherence, spending trend, emergency fund, and savings goals. Letter grades A-F."
-            />
-            <FeatureCard
-              icon="🔥"
-              title="FIRE Planning + Monte Carlo"
-              description="Run 1,000 retirement simulations with a stochastic fan chart. Withdrawal rate sensitivity table. Coast FIRE, Lean FIRE, inflation adjustment. Debt payoff comparison (avalanche vs. snowball)."
-            />
-            <FeatureCard
-              icon="💹"
-              title="Investment Tracking"
-              description="Real positions from your brokerages — holdings, allocation, dividends and realized gains, with about two years of history on first connect. Every figure says what it covers. Auto-populates your FIRE number."
-            />
-            <FeatureCard
-              icon="🌍"
-              title="Multi-Currency"
-              description="18 currencies with daily exchange rates from the European Central Bank. Amounts auto-convert to your preferred currency."
-            />
-            <FeatureCard
-              icon="🔄"
-              title="Subscriptions & Recurring"
-              description="Automatically detect subscriptions and recurring charges. Catch price hikes and see your true annual cost."
-            />
-            <FeatureCard
-              icon="🎯"
-              title="Savings Goals"
-              description="Set targets with deadlines and track progress. Visual indicators show if you&apos;re on pace."
-            />
-            <FeatureCard
-              icon="📈"
-              title="Spending Reports"
-              description="Pie charts by category, section, or merchant with drill-down analytics. See where every dollar goes."
-            />
-            <FeatureCard
-              icon="🔀"
-              title="Transfer Detection"
-              description="Automatically detect internal transfers between your accounts with confidence scoring. One click to exclude them from spending reports."
-            />
-            <FeatureCard
-              icon="🏷️"
-              title="Categorization Hub"
-              description="Unified workspace for AI categorization, merchant rules, taxonomy management, and duplicate cleanup — all in one tabbed page."
-            />
-            <FeatureCard
-              icon="📉"
-              title="Forecasting & Analytics"
-              description="30-60 day cashflow projections with 80% confidence intervals. Category trends, year-over-year comparison, and income stability analysis."
-            />
-            <FeatureCard
-              icon="🏠"
-              title="Net Worth Tracking"
-              description="Track assets, liabilities, and total net worth. Joint account detection prevents double-counting. Essential vs. discretionary expense classification."
-            />
-            <FeatureCard
-              icon="🔔"
-              title="Smart Notifications"
-              description="Budget overages, subscription price hikes, savings goal milestones, anomaly alerts, and bank sync updates — all actionable."
-            />
-            <FeatureCard
-              icon="👥"
-              title="Account Sharing"
-              description="Share read or read-write access with a partner. Each person sees the same data with granular permissions."
-            />
-            <FeatureCard
-              icon="🔒"
-              title="Privacy-First"
-              description="No telemetry, no tracking cookies, no selling your data. Bank credentials encrypted at rest with industry-standard encryption. Your data is yours alone."
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* Why Finsava */}
-      <section className="py-24 px-6 border-t border-[var(--card-border)]">
-        <div className="mx-auto max-w-5xl">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl font-bold sm:text-4xl">Why Finsava?</h2>
-            <p className="mt-4 text-[var(--muted)] text-lg">The features that matter, at a fraction of the price.</p>
-          </div>
-          <ComparisonTable />
-          <div className="mt-8 text-center">
-            <a
-              href="#waitlist"
-              className="inline-block rounded-xl bg-[var(--primary)] px-8 py-3.5 text-base font-semibold text-white shadow-lg shadow-blue-500/25 hover:bg-blue-600 transition-colors"
-            >
-              Request an Invite
-            </a>
-            <p className="mt-3 text-sm text-[var(--muted)]">Closed pilot &middot; invites include a 14-day Pro trial. No credit card required.</p>
-          </div>
-        </div>
-      </section>
-
-      {/* How it Works */}
-      <section id="how-it-works" className="py-24 px-6 border-t border-[var(--card-border)]">
-        <div className="mx-auto max-w-4xl">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl font-bold sm:text-4xl">Up and running in minutes</h2>
-            <p className="mt-4 text-[var(--muted)] text-lg">Create your account and start tracking today.</p>
-          </div>
-          <div className="space-y-12">
-            <Step
-              number="1"
-              title="Sign Up (30 seconds)"
-              description="Start a 14-day free trial of Pro — no credit card required. Turn on the parts you want, or start with everything."
-            />
-            <Step
-              number="2"
-              title="Connect All Your Banks (1 minute)"
-              description="Connect via SimpleFin on the free plan, or Plaid (12,000+ banks) on Pro. Either way, every transaction is categorized for you."
-            />
-            <Step
-              number="3"
-              title="Explore Your Finances (5 minutes)"
-              description="Interactive budget charts show where your money goes. Compare 5 retirement withdrawal strategies side-by-side. Get a personalized strategy recommendation. Check your health score across 5 dimensions."
-            />
-            <Step
-              number="4"
-              title="Watch It Get Smarter (Day 7)"
-              description="Finsava learns from your corrections. Health score trends show your first week of progress. Dashboard tells you exactly what changed in your spending."
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* Tech Stack */}
-
-      {/* Bootstrapped */}
-      <section className="py-24 px-6 border-t border-[var(--card-border)]">
-        <div className="mx-auto max-w-4xl">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold sm:text-4xl">Built lean, priced fair</h2>
-            <p className="mt-4 text-[var(--muted)] text-lg leading-relaxed">
-              100% bootstrapped. No venture funding, no pressure to monetize your data.
-              We keep costs low so you can too.
+        {/* Privacy */}
+        <section id="security" className={section}>
+          <div className={measure}>
+            <h2 className={heading}>Your money stays your business</h2>
+            <div className="mt-12 grid gap-x-16 gap-y-10 sm:grid-cols-2">
+              {PROMISES.map((p) => (
+                <div key={p.title}>
+                  <h3 className="text-xl font-semibold">{p.title}</h3>
+                  <p className="mt-2 max-w-md text-[var(--muted)] leading-relaxed">{p.text}</p>
+                </div>
+              ))}
+            </div>
+            <p className="mt-10 text-[var(--muted)]">
+              The details are in our{" "}
+              <Link href="/privacy" className="text-[var(--primary)] hover:underline">privacy policy</Link>.
             </p>
           </div>
-          <div className="grid gap-6 sm:grid-cols-3">
-            <div className="rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-6 text-center">
-              <p className="text-3xl font-bold text-[var(--income)]">Free</p>
-              <p className="text-sm text-[var(--muted)] mt-1">To get started</p>
-              <p className="text-xs text-[var(--muted)] mt-3 leading-relaxed">
-                Dashboard, transactions, budget planning, bank sync via SimpleFin,
-                AI insights and CSV import &mdash; no credit card required.
-              </p>
-            </div>
-            <div className="rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-6 text-center">
-              <p className="text-3xl font-bold text-[var(--primary)]">$9.99</p>
-              <p className="text-sm text-[var(--muted)] mt-1">Pro plan</p>
-              <p className="text-xs text-[var(--muted)] mt-3 leading-relaxed">
-                FIRE Planning Lab, Plaid (12,000+ banks), Claude AI Assistant,
-                analytics, and the full financial toolkit. Compare:
-                YNAB $14.99, Monarch $14.99, Copilot $9.99.
-                <span className="block mt-1 opacity-70">Competitor pricing as of April 2026.</span>
-              </p>
-            </div>
-            <div className="rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-6 text-center">
-              <p className="text-3xl font-bold text-[var(--foreground)]">$0</p>
-              <p className="text-sm text-[var(--muted)] mt-1">Venture capital raised</p>
-              <p className="text-xs text-[var(--muted)] mt-3 leading-relaxed">
-                100% bootstrapped. No investors to satisfy, no growth-at-all-costs
-                pressure, no reason to sell your data.
-              </p>
-            </div>
-          </div>
-          <p className="mt-8 text-center text-sm text-[var(--muted)]">
-            Read the full breakdown:{" "}
-            <a href="/blog/hosting-fintech-7-dollars" className="text-[var(--primary)] hover:underline">
-              How We Built a Full-Stack Fintech App on a Budget
-            </a>
-          </p>
-          <div className="mt-6 text-center">
-            <a
-              href="#waitlist"
-              className="inline-block rounded-xl bg-[var(--primary)] px-8 py-3.5 text-base font-semibold text-white shadow-lg shadow-blue-500/25 hover:bg-blue-600 transition-colors"
-            >
-              Join the Waitlist
-            </a>
-          </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Latest from the Blog */}
-      <section className="py-24 px-6 border-t border-[var(--card-border)]">
-        <div className="mx-auto max-w-4xl">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold sm:text-4xl">From the blog</h2>
-            <p className="mt-4 text-[var(--muted)] text-lg">Deep dives on how Finsava works.</p>
+        {/* Questions */}
+        <section className={section}>
+          <div className={`${measure} grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-20`}>
+            <h2 className={heading}>Good to know</h2>
+            <dl className="divide-y divide-[var(--card-border)] border-y border-[var(--card-border)]">
+              {QUESTIONS.map((x) => (
+                <div key={x.q} className="py-6">
+                  <dt className="text-lg font-semibold">{x.q}</dt>
+                  <dd className="mt-2 text-[var(--muted)] leading-relaxed">{x.a}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
-          <div className="grid gap-6 sm:grid-cols-2">
-            {latestPosts.map((post) => (
-              <Link
-                key={post.slug}
-                href={`/blog/${post.slug}`}
-                className="rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-6 hover:border-[var(--muted)] transition-colors"
-              >
-                <p className="text-sm text-[var(--primary)] mb-2">{post.category}</p>
-                <h3 className="font-semibold text-lg">{post.title}</h3>
-                <p className="mt-2 text-sm text-[var(--muted)]">{post.description}</p>
-              </Link>
-            ))}
-          </div>
-          <div className="mt-6 text-center">
-            <Link href="/blog" className="text-sm text-[var(--primary)] hover:underline">
-              View all posts &rarr;
-            </Link>
-          </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Security & Transparency */}
-      <section id="security" className="py-24 px-6 border-t border-[var(--card-border)]">
-        <div className="mx-auto max-w-4xl text-center">
-          <h2 className="text-3xl font-bold sm:text-4xl">Security & Transparency</h2>
-          <p className="mt-4 text-[var(--muted)] text-lg leading-relaxed">
-            Your financial data deserves the highest level of protection. Finsava is built
-            with privacy as an architectural principle, not an afterthought.
-          </p>
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            <div className="rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-6 text-left">
-              <div className="text-2xl mb-3">🔒</div>
-              <h3 className="font-semibold text-lg">Encrypted at Rest</h3>
-              <p className="mt-2 text-sm text-[var(--muted)] leading-relaxed">
-                Bank credentials encrypted at rest with industry-standard encryption. Passwords securely hashed.
-                All database queries scoped by user ID.
-              </p>
+        {/* Guides */}
+        <section className={section}>
+          <div className={measure}>
+            <div className="flex flex-wrap items-baseline justify-between gap-4">
+              <h2 className={heading}>From the blog</h2>
+              <Link href="/blog" className="text-[var(--primary)] hover:underline">All posts &rarr;</Link>
             </div>
-            <div className="rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-6 text-left">
-              <div className="text-2xl mb-3">📡</div>
-              <h3 className="font-semibold text-lg">No Data Selling</h3>
-              <p className="mt-2 text-sm text-[var(--muted)] leading-relaxed">
-                No tracking cookies, no third-party ad trackers. We use anonymous page-view
-                analytics only. We never sell or share your personal or financial information.
-              </p>
-            </div>
-            <div className="rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-6 text-left">
-              <div className="text-2xl mb-3">🛡️</div>
-              <h3 className="font-semibold text-lg">Security Patched Quickly</h3>
-              <p className="mt-2 text-sm text-[var(--muted)] leading-relaxed">
-                We monitor our dependencies for known vulnerabilities automatically and aim to
-                patch anything serious within a day.
-              </p>
-            </div>
-            <div className="rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-6 text-left">
-              <div className="text-2xl mb-3">🤖</div>
-              <h3 className="font-semibold text-lg">AI You Control</h3>
-              <p className="mt-2 text-sm text-[var(--muted)] leading-relaxed">
-                Powered by Claude AI. AI-generated suggestions require your explicit
-                approval before any changes are made to your budgets.
-              </p>
-            </div>
-            <div className="rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-6 text-left">
-              <div className="text-2xl mb-3">♿</div>
-              <h3 className="font-semibold text-lg">Accessible</h3>
-              <p className="mt-2 text-sm text-[var(--muted)] leading-relaxed">
-                Built with WCAG 2.1 AA in mind. Keyboard navigation, skip-to-content,
-                ARIA labels, and screen reader support throughout.
-              </p>
-            </div>
-            <div className="rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-6 text-left">
-              <div className="text-2xl mb-3">📋</div>
-              <h3 className="font-semibold text-lg">Tested Before It Ships</h3>
-              <p className="mt-2 text-sm text-[var(--muted)] leading-relaxed">
-                Comprehensive test suite covering auth, budgets, analytics, health score,
-                sync, imports, transfer detection, tier enforcement, and more.
-              </p>
+            <div className="mt-12 grid gap-6 sm:grid-cols-2">
+              {latestPosts.map((post) => (
+                <Link
+                  key={post.slug}
+                  href={`/blog/${post.slug}`}
+                  className="rounded-2xl border border-[var(--card-border)] p-7 transition-colors hover:border-[var(--muted)]"
+                >
+                  <p className="text-sm text-[var(--muted)]">{post.category}</p>
+                  <h3 className="mt-2 text-lg font-semibold">{post.title}</h3>
+                </Link>
+              ))}
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* CTA */}
-      <WaitlistSection />
+        <WaitlistSection />
+      </main>
 
       <SiteFooter />
     </div>
   );
 }
 
-function FeatureCard({
-  icon,
-  title,
-  description,
-  disclaimer,
-}: {
-  icon: string;
-  title: string;
-  description: string;
-  disclaimer?: string;
+function PlanTag({ plan }: { plan: Plan }) {
+  return (
+    <span className="ml-1.5 whitespace-nowrap rounded-md border border-[var(--card-border)] px-2 py-0.5 align-middle text-xs font-medium text-[var(--muted)]">
+      {plan}
+    </span>
+  );
+}
+
+/** One question a customer has, what Finsava does about it, and the screen that does it. */
+function Answer({ question, plan, picture, flip = false, children }: {
+  question: string; plan: Plan; picture: React.ReactNode; flip?: boolean; children: React.ReactNode;
 }) {
   return (
-    <div className="rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-6 transition-colors hover:border-[var(--muted)]">
-      <span className="text-3xl">{icon}</span>
-      <h3 className="mt-4 text-lg font-semibold">{title}</h3>
-      <p className="mt-2 text-sm text-[var(--muted)] leading-relaxed">{description}</p>
-      {disclaimer && (
-        <p className="mt-2 text-xs text-[var(--muted)] italic opacity-75">{disclaimer}</p>
-      )}
+    <div className={`grid items-center gap-10 lg:gap-20 ${flip ? "lg:grid-cols-[1.2fr_1fr]" : "lg:grid-cols-[1fr_1.2fr]"}`}>
+      <div className={flip ? "lg:order-2" : ""}>
+        <h3 className="text-2xl font-semibold tracking-tight sm:text-3xl">{question}</h3>
+        <div className="mt-4 max-w-md space-y-4 text-lg leading-relaxed text-[var(--muted)]">{children}</div>
+        <p className="mt-5 text-sm text-[var(--muted)]">{plan === "Free" ? "Included in the free plan." : "Included in Pro."}</p>
+      </div>
+      <div>{picture}</div>
     </div>
   );
 }
 
-function Step({
-  number,
-  title,
-  description,
-  code,
-}: {
-  number: string;
-  title: string;
-  description: string;
-  code?: string;
+function PlanCard({ name, price, per, note, children }: {
+  name: string; price: string; per?: string; note: string; children: React.ReactNode;
 }) {
   return (
-    <div className="flex gap-6">
-      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--primary)] text-lg font-bold">
-        {number}
-      </div>
-      <div>
-        <h3 className="text-xl font-semibold">{title}</h3>
-        <p className="mt-1 text-[var(--muted)]">{description}</p>
-        {code && (
-          <pre className="mt-3 rounded-lg bg-[var(--card)] border border-[var(--card-border)] px-4 py-3 text-sm text-blue-400 overflow-x-auto">
-            <code>{code}</code>
-          </pre>
-        )}
-      </div>
+    <div className="rounded-2xl border border-[var(--card-border)] bg-[var(--card)] p-8">
+      <h3 className="text-lg font-semibold">{name}</h3>
+      <p className="mt-3">
+        <span className="text-4xl font-semibold tracking-tight">{price}</span>
+        {per && <span className="ml-2 text-[var(--muted)]">{per}</span>}
+      </p>
+      <p className="mt-1 text-sm text-[var(--muted)]">{note}</p>
+      <p className="mt-6 leading-relaxed">{children}</p>
     </div>
   );
 }
