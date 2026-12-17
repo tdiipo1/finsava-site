@@ -29,6 +29,8 @@ const proFeatures = [
   "Net worth tracking",
   "Investment tracking",
   "Subscriptions and recurring charge detection",
+  "Trips, with what each one really cost",
+  "Reimbursements, tracked until they are paid back",
   "Multi-currency (18 currencies)",
   "Merchant cleanup and filter rules",
 ];
@@ -120,7 +122,7 @@ export default function PricingPage() {
           <div className="mt-12 space-y-8 text-left">
             <FaqItem
               question="What does Pro add over Free?"
-              answer="Pro unlocks the full suite: Plaid bank sync (12,000+ institutions), Claude AI assistant, financial planning tools (FIRE Planning Lab, savings goals, debt payoff), investment tracking, net worth tracking, forecasting and analytics, multi-currency support (18 currencies), and merchant cleanup. Free covers core budgeting with SimpleFin bank sync and local Gemma AI insights; Pro is the complete financial toolkit."
+              answer="Pro unlocks the full suite: Plaid bank sync (12,000+ institutions), Claude AI assistant, financial planning tools (FIRE Planning Lab, savings goals, debt payoff), investment tracking, net worth tracking, forecasting and analytics, trips and reimbursements, multi-currency support (18 currencies), and merchant cleanup. Free covers core budgeting with SimpleFin bank sync and local Gemma AI insights; Pro is the complete financial toolkit."
             />
             <FaqItem
               question="Can I switch between tiers?"

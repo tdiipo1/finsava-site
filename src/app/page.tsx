@@ -26,8 +26,8 @@ const ALSO: { name: string; plan: Plan; what: string }[] = [
   { name: "Savings goals", plan: "Pro", what: "A target, a date, and whether you are on pace." },
   { name: "Health score", plan: "Free", what: "One score for your saving, spending and emergency fund." },
   { name: "Unusual spending", plan: "Free", what: "A heads-up when a category runs well above your normal." },
-  { name: "Trips", plan: "Free", what: "What each trip really cost, by day and by category." },
-  { name: "Reimbursements", plan: "Free", what: "What work owes you, tracked until it is paid back." },
+  { name: "Trips", plan: "Pro", what: "What each trip really cost, by day and by category." },
+  { name: "Reimbursements", plan: "Pro", what: "What work owes you, tracked until it is paid back." },
   { name: "Sharing", plan: "Free", what: "Give a partner access to view, or to view and edit." },
   { name: "Other currencies", plan: "Pro", what: "Accounts in euros, pounds and more, shown in the currency you choose." },
 ];
@@ -212,12 +212,11 @@ export default function Home() {
             <h2 className={heading}>Start free. Upgrade if it earns it.</h2>
             <div className="mt-12 grid gap-6 md:grid-cols-2">
               <PlanCard name="Free" price="$0" note="For as long as you like.">
-                See your spending, set budgets, connect your banks and keep track of trips and
-                reimbursements.
+                See your spending, set budgets and connect your banks.
               </PlanCard>
               <PlanCard name="Pro" price="$9.99" per="a month" note="Cancel any time.">
                 Everything in Free, plus your retirement plan, net worth, investments,
-                subscriptions, savings goals and the AI Assistant.
+                subscriptions, savings goals, trips, reimbursements and the AI Assistant.
               </PlanCard>
             </div>
             <Link href="/pricing" className="mt-8 inline-block text-[var(--primary)] hover:underline">
