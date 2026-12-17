@@ -20,7 +20,7 @@ export default function OGImage() {
         }}
       >
         <span style={{ fontSize: "40px", fontWeight: 700 }}>Finsava</span>
-        <div style={{ display: "flex", flexDirection: "column", fontSize: "76px", fontWeight: 700, lineHeight: 1.1, letterSpacing: "-0.02em" }}>
+        <div style={{ display: "flex", flexDirection: "column", fontSize: "66px", fontWeight: 700, lineHeight: 1.1, letterSpacing: "-0.02em" }}>
           <span>See when you can retire.</span>
           <span>Know what you can spend today.</span>
         </div>
