@@ -29,7 +29,7 @@ const ALSO: { name: string; plan: Plan; what: string }[] = [
   { name: "Trips", plan: "Free", what: "What each trip really cost, by day and by category." },
   { name: "Reimbursements", plan: "Free", what: "What work owes you, tracked until it is paid back." },
   { name: "Sharing", plan: "Free", what: "Give a partner access to view, or to view and edit." },
-  { name: "Other currencies", plan: "Pro", what: "Accounts in 18 currencies, shown in the one you choose." },
+  { name: "Other currencies", plan: "Pro", what: "Accounts in euros, pounds and more, shown in the currency you choose." },
 ];
 
 const STEPS = [
