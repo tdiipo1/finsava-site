@@ -13,10 +13,11 @@ export default async function Home() {
       <SiteNav />
 
       {/* Hero */}
-      <section className="relative flex min-h-screen flex-col items-center justify-center px-6 pt-20 text-center">
+      <section className="relative flex min-h-screen flex-col items-center px-6 pt-20 text-center">
         <div className="absolute inset-0 overflow-hidden">
           <div className="absolute left-1/2 top-1/3 -translate-x-1/2 -translate-y-1/2 h-[500px] w-[800px] rounded-full bg-blue-500/10 blur-[120px]" />
         </div>
+        <div aria-hidden className="flex-1" />
         <div className="relative z-10 max-w-3xl">
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[var(--card-border)] bg-[var(--card)] px-4 py-1.5 text-sm text-[var(--muted)]">
             <span className="inline-block h-2 w-2 rounded-full bg-[var(--income)]" />
@@ -54,6 +55,8 @@ export default async function Home() {
             waves. Every invite starts with a 14-day free trial of Pro.
           </p>
         </div>
+        {/* Centres the hero, and keeps room for SocialProof, which is pulled up into it. */}
+        <div aria-hidden className="min-h-20 flex-1" />
       </section>
 
       {/* Social Proof */}
