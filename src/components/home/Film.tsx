@@ -52,7 +52,7 @@ export default function Film() {
                 <div className={`${s.haloWide} ${s.move}`} data-a="halo2" />
               </div>
               <div className={s.sunlabel} data-a="sunlabel">
-                <div className="text-sm font-medium" data-a="suntag">Projected retirement</div>
+                <div className={s.suntag} data-a="suntag">Projected retirement</div>
                 <div className={`text-figure ${s.sunyear}`} data-a="sunyear">2052</div>
               </div>
             </div>

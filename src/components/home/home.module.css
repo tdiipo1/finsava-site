@@ -3,7 +3,7 @@
 /* The phone menu opens over the scene; otherwise the hills must be free to cover the headline. */
 .copy:has([aria-expanded="true"]) { position: relative; z-index: 20; }
 /*
-  --top is where the headline starts: two fifths of the way down the scene, or as low as still leaves
+  --top is where the headline starts: 15px above two fifths of the way down the scene, or above what leaves
   the sun and its label (--clear) room above the ground (--g). --words is the height of what stands there.
 */
 .track {
@@ -13,7 +13,7 @@
   --type: clamp(42px, min(6.5vw, 12.5vh), 96px);
   --words: calc(1.04 * var(--type));
   --clear: 165px;
-  --top: max(112px, min(0.4 * var(--scene), var(--scene) - var(--g) - var(--words) - var(--clear)));
+  --top: calc(max(112px, min(0.4 * var(--scene), var(--scene) - var(--g) - var(--words) - var(--clear))) - 15px);
 }
 .stage { position: relative; }
 .hero { position: relative; height: min(820px, 100vh); min-height: 540px; overflow: hidden; background: #cfe5dc; isolation: isolate; }
@@ -32,16 +32,17 @@
 .halo, .haloWide { position: absolute; inset: -34%; border-radius: 50%; background: rgb(255 255 255 / 0.28); }
 .haloWide { inset: -72%; background: rgb(255 255 255 / 0.18); }
 .sunlabel { position: absolute; left: -100px; bottom: 140px; width: 200px; text-align: center; white-space: nowrap; }
-.sunyear { font-size: 44px; line-height: 1.05; }
+.suntag { font-size: 11px; line-height: 16px; font-weight: 500; }
+.sunyear { font-size: 24px; line-height: 1.05; }
 .goal { position: absolute; bottom: var(--g); height: calc(60px + 90px * var(--k, 1)); width: 0; border-left: 2px solid #fff; transform-origin: 0 100%; }
-.goal span { position: absolute; right: 0; top: 0; background: var(--primary); color: #fff; padding: 5px 14px; font-size: 14px; font-weight: 500; white-space: nowrap; }
+.goal span { position: absolute; right: 0; top: 0; background: var(--primary); color: #fff; padding: 3px 8px; font-size: 11px; line-height: 16px; font-weight: 500; white-space: nowrap; }
 .land { position: absolute; left: 0; right: 0; bottom: 0; height: var(--g); }
 .earth { position: absolute; left: 0; right: 0; top: 0; height: 220vh; background: #0c5247; }
 .ground { position: absolute; inset: 0; color: #fff; }
 .axisRest { position: absolute; left: 0; right: 0; top: 14px; height: 1px; background: #47907c; }
 .axis { position: absolute; left: 0; width: 100%; top: 13px; height: 3px; background: #fff; transform-origin: 0 50%; transform: scaleX(0.78); }
 .tick { position: absolute; top: 24px; transform: translateX(-50%); font-family: var(--font-mono); font-size: 13px; color: #d3e8e0; }
-.hudwrap { composes: wrap from "../site.module.css"; position: absolute; left: 0; right: 0; bottom: 24px; }
+.hudwrap { composes: wrap from "../site.module.css"; position: absolute; left: 0; right: 0; bottom: 40px; }
 .hud { display: grid; grid-template-columns: 1.5fr 1fr 1fr 0.6fr auto; gap: 16px 32px; align-items: start; }
 .onGreen { color: #b5d8cb; white-space: nowrap; }
 .hudfig { margin-top: 4px; font-size: clamp(25px, 2.6vw, 36px); line-height: 1.1; }
@@ -140,9 +141,9 @@
   .title { white-space: normal; text-wrap: balance; }
   .track { --words: calc(2.08 * var(--type) + 64px); }
 }
-@media (max-height: 640px) and (min-width: 761px) { .track { --g: 158px; } }
+@media (max-height: 640px) and (min-width: 761px) { .track { --g: 172px; --clear: 151px; } }
 @media (max-width: 760px) {
-  .track { --g: 200px; --scene: 760px; }
+  .track { --g: 218px; --clear: 147px; --scene: 760px; }
   .hero { height: 760px; }
   .ledger { padding: 72px 0; }
   .hud { grid-template-columns: 1fr 1fr; gap: 14px 20px; }

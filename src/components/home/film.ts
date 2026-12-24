@@ -35,6 +35,9 @@ function scene(t: number) {
   };
 }
 
+/** The height the year and its caption take above the sun, with the gap under them. */
+const LABEL = 50;
+
 /**
  * Plays the opening scene and, on scroll, turns it into the spending ledger:
  * the hills rise, one monthly total becomes one bar, the bar splits by category,
@@ -88,12 +91,12 @@ export function runFilm(root: HTMLElement) {
     // Everything between the headline and the ground scales to the room there is.
     // Where the sun only ever rests clear of the line under the headline, it may stand beside that line.
     const lede = el("lede"), ledeRight = lede.offsetLeft + lede.offsetWidth;
-    const half = phone ? 72 : 80, beside = xAt(GOAL) * W - half > ledeRight + 16;
+    const half = 60, beside = xAt(GOAL) * W - half > ledeRight + 16;
     const under = H - G - lede.offsetTop - lede.offsetHeight, free = beside ? H - G - lede.offsetTop + 8 : under;
     const nextK = clamp(free / 320, 0.45, 1).toFixed(3);
     if (k !== nextK) el("stage").style.setProperty("--k", (k = nextK));
-    const D = clamp(free * 0.46, 72, phone ? 104 : 140), low = clamp(free - D - 78, 10, 62);
-    const altitude = mix(-D - 10, low, s.up) + s.arc * clamp(free - low - D - 78, 0, 90) - set * (D + low + 20);
+    const D = clamp(free * 0.46, 72, phone ? 104 : 140), low = clamp(free - D - LABEL, 10, 62);
+    const altitude = mix(-D - 10, low, s.up) + s.arc * clamp(free - low - D - LABEL, 0, 90) - set * (D + low + 20);
     const X = xAt(NOW + s.years) * W;
     el("sun").style.transform = `translate(${px(X)},${px(-altitude - lift * 0.5)})`;
     const disc = el("disc").style;
@@ -101,7 +104,7 @@ export function runFilm(root: HTMLElement) {
     disc.left = px(-D / 2);
     const label = el("sunlabel").style;
     label.bottom = px(D + 6);
-    const passes = beside && under < altitude + D + 78 ? span(X - half - ledeRight, 0, 60) : 1;
+    const passes = beside && under < altitude + D + LABEL ? span(X - half - ledeRight, 0, 60) : 1;
     label.opacity = (s.ink * (1 - set) * passes).toFixed(3);
     label.transform = `translateX(${px(clamp(X, half + 16, W - half - 16) - X)})`;
     el("halo").style.transform = `scale(${(0.86 + 0.14 * s.glow + 0.02 * Math.sin(drift * 1.3)).toFixed(3)})`;
