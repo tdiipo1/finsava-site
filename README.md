@@ -12,8 +12,8 @@ npm run verify:demo  # checks the Strategy Lab demo and every figure on the home
 ## Colour and type
 
 The contract is at the top of `src/app/globals.css` and mirrors the app. Green
-is the logo, blue is the interface, orange is never a brand colour. Pages are
-charcoal; the home page is light (`theme-light`). Share cards use the logo's
+is the logo, blue is the interface, orange is never a brand colour. Every
+page is light; layout they share is in `src/components/site.module.css`. Share cards use the logo's
 greens (`src/lib/og-brand.ts`).
 
 ## The home page
@@ -28,8 +28,8 @@ The drawing lives in the app's repository (`frontend/src/lib/brand-mark.json`)
 and is never redrawn here. Copy a changed logo over from `frontend/public/`.
 
 - `logo.png`: the app's emails load it from this site. Keep its name and path.
-- `logo-dark.svg`: the same drawing in its dark-mode greens, for these pages.
-- `favicon.svg`: the app's `logo.svg`.
+- `logo-dark.svg`: the same drawing in its dark-mode greens. No page uses it now.
+- `favicon.svg`: the app's `logo.svg`, and the logo on every page.
 - `icon-192.png`, `apple-touch-icon.png`: browser tab and iPhone home screen.
 
 ## The waitlist

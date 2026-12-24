@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { FILM, HILLS, ease, span } from "./motion";
+import site from "../site.module.css";
 import s from "./home.module.css";
 
 const RIDGES = [
@@ -33,7 +34,7 @@ export default function Closing({ children }: { children: React.ReactNode }) {
   }, []);
   return (
     <section id="waitlist" ref={root} className={s.close}>
-      <div className={`${s.wrap} relative z-10 text-center`}>
+      <div className={`${site.wrap} relative z-10 text-center`}>
         <h2 className={s.closetitle}>Retire on Schedule</h2>
         {children}
       </div>

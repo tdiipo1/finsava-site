@@ -3,6 +3,7 @@ import Link from "next/link";
 import ShareButtons from "@/components/ShareButtons";
 import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
+import site from "@/components/site.module.css";
 import BlogHeader from "@/components/BlogHeader";
 
 export const metadata: Metadata = {
@@ -22,10 +23,10 @@ export const metadata: Metadata = {
 
 export default function FireCalculatorMonteCarloPost() {
   return (
-    <div className="min-h-screen">
-      <SiteNav current="Blog" />
+    <div className={site.page}>
+      <div className={site.barebar}><SiteNav current="Blog" /></div>
 
-      <main className="mx-auto max-w-3xl px-6 pt-32 pb-24">
+      <main className="mx-auto max-w-3xl px-6 pt-14 pb-24">
       <Link
         href="/blog"
         className="text-sm text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
@@ -33,7 +34,7 @@ export default function FireCalculatorMonteCarloPost() {
         &larr; Back to Blog
       </Link>
 
-      <article className="mt-8 prose prose-invert max-w-none">
+      <article className="mt-8 prose max-w-none">
         <BlogHeader category="FIRE Planning" />
         <h1 className="text-4xl font-bold leading-tight">
           Why Your FIRE Calculator Is Wrong
@@ -142,13 +143,13 @@ export default function FireCalculatorMonteCarloPost() {
         <div className="mt-8 flex gap-4">
           <a
             href="/#waitlist"
-            className="rounded-xl bg-[var(--primary)] px-8 py-3 font-semibold text-white hover:bg-[var(--primary-hover)] transition-colors"
+            className="rounded-full bg-[var(--primary)] px-8 py-3 font-semibold text-white hover:bg-[var(--primary-hover)] transition-colors"
           >
-            Join the Waitlist
+            Request an invite
           </a>
           <Link
             href="/pricing"
-            className="rounded-xl border border-[var(--card-border)] px-8 py-3 font-medium hover:border-[var(--muted)] transition-colors"
+            className="rounded-full border border-[var(--card-border)] px-8 py-3 font-medium hover:border-[var(--muted)] transition-colors"
           >
             See Pricing
           </Link>

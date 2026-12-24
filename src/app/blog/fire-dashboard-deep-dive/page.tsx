@@ -3,6 +3,7 @@ import Link from "next/link";
 import ShareButtons from "@/components/ShareButtons";
 import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
+import site from "@/components/site.module.css";
 import BlogHeader from "@/components/BlogHeader";
 
 export const metadata: Metadata = {
@@ -25,10 +26,10 @@ export const metadata: Metadata = {
 
 export default function FireDashboardDeepDivePost() {
   return (
-    <div className="min-h-screen">
-      <SiteNav current="Blog" />
+    <div className={site.page}>
+      <div className={site.barebar}><SiteNav current="Blog" /></div>
 
-      <main className="mx-auto max-w-3xl px-6 pt-32 pb-24">
+      <main className="mx-auto max-w-3xl px-6 pt-14 pb-24">
         <Link
           href="/blog"
           className="text-sm text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
@@ -36,7 +37,7 @@ export default function FireDashboardDeepDivePost() {
           &larr; Back to Blog
         </Link>
 
-        <article className="mt-8 prose prose-invert max-w-none">
+        <article className="mt-8 prose max-w-none">
           <BlogHeader category="FIRE Planning" />
           <h1 className="text-4xl font-bold leading-tight mt-6">
             The FIRE Dashboard That Models Your Actual Life (Not Just 4% of Your Expenses)
@@ -314,9 +315,9 @@ export default function FireDashboardDeepDivePost() {
             </p>
             <Link
               href="/#waitlist"
-              className="mt-6 inline-block rounded-xl bg-[var(--primary)] px-8 py-3.5 text-base font-semibold text-white hover:bg-[var(--primary-hover)] transition-colors"
+              className="mt-6 inline-block rounded-full bg-[var(--primary)] px-8 py-3.5 text-base font-semibold text-white hover:bg-[var(--primary-hover)] transition-colors"
             >
-              Join the Waitlist
+              Request an invite
             </Link>
           </div>
 

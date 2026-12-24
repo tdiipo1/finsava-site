@@ -6,6 +6,8 @@ const siteUrl = "https://finsava.com";
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
     { path: "", priority: 1.0, changeFrequency: "weekly" as const },
+    { path: "/features", priority: 0.9, changeFrequency: "monthly" as const },
+    { path: "/how-it-works", priority: 0.9, changeFrequency: "monthly" as const },
     { path: "/demo", priority: 0.9, changeFrequency: "monthly" as const },
     { path: "/pricing", priority: 0.9, changeFrequency: "monthly" as const },
     { path: "/blog", priority: 0.8, changeFrequency: "weekly" as const },

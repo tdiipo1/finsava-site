@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import SiteNav from "@/components/SiteNav";
+import PageTop from "@/components/PageTop";
+import site from "@/components/site.module.css";
 import SiteFooter from "@/components/SiteFooter";
 import StrategyLabDemo from "@/components/StrategyLabDemo";
 
@@ -86,31 +87,18 @@ export default function DemoPage() {
   const maxSpend = Math.max(...snapshot.spending.map((s) => s.amount));
 
   return (
-    <div className="min-h-screen">
-      <SiteNav />
-
-      <main className="mx-auto max-w-5xl px-6 pb-24 pt-28">
-        <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[var(--card-border)] bg-[var(--card)] px-3 py-1 text-xs text-[var(--muted)]">
-              <span className="inline-block h-2 w-2 rounded-full bg-[var(--income)]" />
-              Interactive demo &middot; sample data
-            </div>
-            <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">See Finsava in action</h1>
-            <p className="mt-2 max-w-xl text-[var(--muted)]">
-              The Strategy Lab below runs live in your browser &mdash; no signup, no real accounts.
-              Everything else is a sample-data snapshot of what your dashboard looks like once a
-              bank is connected.
-            </p>
-          </div>
-          <a
-            href="/#waitlist"
-            className="shrink-0 rounded-xl bg-[var(--primary)] px-6 py-3 text-center text-sm font-semibold text-white hover:bg-[var(--primary-hover)] transition-colors"
-          >
-            Join the Waitlist
-          </a>
+    <div className={site.page}>
+      <PageTop
+        title="See Finsava in action"
+        lede="The Strategy Lab below runs live in your browser, with no signup and no real accounts. Everything else is a sample-data snapshot of what your dashboard looks like once a bank is connected."
+      >
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+          <Link href="/#waitlist" className={site.cta}>Request an invite</Link>
+          <span className="text-label">Interactive demo, sample data</span>
         </div>
+      </PageTop>
 
+      <main className={`${site.wrap} py-20`}>
         {/* Interactive Strategy Lab — the homepage promises this; keep it first. */}
         <StrategyLabDemo />
 
@@ -174,7 +162,7 @@ export default function DemoPage() {
               {snapshot.spending.map((s) => (
                 <div key={s.category} className="flex items-center gap-3">
                   <span className="w-28 shrink-0 text-sm text-[var(--muted)]">{s.category}</span>
-                  <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-[var(--background)]">
+                  <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-[#e2e8f0]">
                     <div
                       className="h-full rounded-full bg-[var(--primary)]"
                       style={{ width: `${(s.amount / maxSpend) * 100}%` }}
@@ -247,13 +235,13 @@ export default function DemoPage() {
           <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a
               href="/#waitlist"
-              className="rounded-xl bg-[var(--primary)] px-7 py-3 text-sm font-semibold text-white hover:bg-[var(--primary-hover)] transition-colors"
+              className="rounded-full bg-[var(--primary)] px-7 py-3 text-sm font-semibold text-white hover:bg-[var(--primary-hover)] transition-colors"
             >
-              Join the Waitlist
+              Request an invite
             </a>
             <Link
               href="/pricing"
-              className="rounded-xl border border-[var(--card-border)] bg-[var(--background)] px-7 py-3 text-sm font-medium hover:border-[var(--muted)] transition-colors"
+              className="rounded-full border border-[var(--card-border)] bg-[var(--background)] px-7 py-3 text-sm font-medium hover:border-[var(--muted)] transition-colors"
             >
               View pricing
             </Link>

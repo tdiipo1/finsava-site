@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import SiteNav from "@/components/SiteNav";
+import InviteBand from "@/components/InviteBand";
+import PageTop from "@/components/PageTop";
 import SiteFooter from "@/components/SiteFooter";
+import s from "@/components/site.module.css";
 import { getSortedPosts } from "@/lib/blog-posts";
 
 export const metadata: Metadata = {
@@ -14,59 +16,36 @@ const posts = getSortedPosts();
 
 export default function BlogIndex() {
   return (
-    <div className="min-h-screen">
-      {/* Nav */}
-      <SiteNav current="Blog" />
+    <div className={s.page}>
+      <PageTop current="Blog" title="Blog" lede="Practical writing on budgeting, retirement planning, and working out when you can afford to stop working.">
+        <a
+          href="/blog/rss.xml"
+          className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#47907c] px-5 text-[15px] font-medium transition-colors hover:border-[var(--primary)] hover:text-[var(--link)]"
+          aria-label="Subscribe via RSS"
+        >
+          <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M6.503 20.752c0 1.794-1.456 3.248-3.251 3.248S0 22.546 0 20.752s1.456-3.248 3.252-3.248 3.251 1.454 3.251 3.248zM1.677 6.462v4.423c7.13 0 12.93 5.808 12.93 12.93h4.43c0-9.572-7.792-17.353-17.36-17.353zm0-8.462v4.423c12.74 0 23.105 10.351 23.105 23.105H29.21C29.21 9.18 16.866-3.165 1.677-3.165z" transform="scale(0.83)" />
+          </svg>
+          RSS
+        </a>
+      </PageTop>
 
-      {/* Content */}
-      <main className="mx-auto max-w-3xl px-6 pt-32 pb-24">
-        <div className="flex items-start justify-between gap-4 flex-wrap">
-          <div>
-            <h1 className="text-4xl font-bold sm:text-5xl">Blog</h1>
-            <p className="mt-4 text-lg text-[var(--muted)]">
-              Practical writing on budgeting, retirement planning, and working out
-              when you can afford to stop working.
-            </p>
-          </div>
-          <a
-            href="/blog/rss.xml"
-            className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-[var(--card-border)] bg-[var(--card)] px-3 py-1.5 text-xs text-[var(--muted)] hover:border-[var(--primary)] hover:text-[var(--link)] transition-colors"
-            aria-label="Subscribe via RSS"
-          >
-            <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M6.503 20.752c0 1.794-1.456 3.248-3.251 3.248S0 22.546 0 20.752s1.456-3.248 3.252-3.248 3.251 1.454 3.251 3.248zM1.677 6.462v4.423c7.13 0 12.93 5.808 12.93 12.93h4.43c0-9.572-7.792-17.353-17.36-17.353zm0-8.462v4.423c12.74 0 23.105 10.351 23.105 23.105H29.21C29.21 9.18 16.866-3.165 1.677-3.165z" transform="scale(0.83)" />
-            </svg>
-            RSS
-          </a>
-        </div>
-
-        <div className="mt-12 space-y-8">
+      <main className={s.section}>
+        <div className={`${s.wrap} grid gap-x-[clamp(40px,6vw,96px)] gap-y-14 md:grid-cols-2`}>
           {posts.map((post) => (
-              <Link
-                key={post.slug}
-                href={`/blog/${post.slug}`}
-                className="block rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-6 transition-colors hover:border-[var(--muted)]"
-              >
-                <time className="text-sm text-[var(--muted)]">{post.date}</time>
-                <h2 className="mt-1 text-xl font-semibold">{post.title}</h2>
-                <p className="mt-2 text-sm text-[var(--muted)] leading-relaxed">
-                  {post.description}
-                </p>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {post.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-full border border-[var(--card-border)] px-2.5 py-0.5 text-xs text-[var(--muted)]"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </Link>
-            ))}
+            <Link key={post.slug} href={`/blog/${post.slug}`} className="group border-t border-[var(--foreground)] pt-5">
+              <p className="text-label flex justify-between gap-4 text-[var(--muted)]"><span>{post.category}</span><time dateTime={post.date}>{post.date}</time></p>
+              <h2 className="mt-4 text-balance text-2xl font-semibold leading-snug group-hover:text-[var(--link)] sm:text-[28px]">{post.title}</h2>
+              <p className="mt-3 text-[var(--muted)]">{post.description}</p>
+              <div className="mt-5 flex flex-wrap gap-2">
+                {post.tags.map((tag) => <span key={tag} className="rounded-full border border-[var(--card-border)] px-3 py-1 text-sm text-[var(--muted)]">{tag}</span>)}
+              </div>
+            </Link>
+          ))}
         </div>
       </main>
 
+      <InviteBand />
       <SiteFooter />
     </div>
   );

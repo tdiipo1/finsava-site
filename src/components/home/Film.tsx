@@ -1,18 +1,13 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { DISCRETIONARY, ESSENTIAL, GOAL, type Line, total, usd } from "@/lib/lifestyle-plan";
+import SiteNav from "../SiteNav";
 import { runFilm, xAt } from "./film";
 import { BLUE, GREEN, HILLS } from "./motion";
+import site from "../site.module.css";
 import s from "./home.module.css";
 
-const LINKS = [
-  { label: "Features", href: "#features" },
-  { label: "How It Works", href: "#how-it-works" },
-  { label: "Pricing", href: "/pricing" },
-  { label: "Blog", href: "/blog" },
-];
 const GROUPS = [
   { name: "Essential", lines: ESSENTIAL, color: GREEN },
   { name: "Discretionary", lines: DISCRETIONARY, color: BLUE },
@@ -25,7 +20,6 @@ export default function Film() {
   const root = useRef<HTMLDivElement>(null);
   const film = useRef<ReturnType<typeof runFilm> | null>(null);
   const [paused, setPaused] = useState(false);
-  const [menu, setMenu] = useState(false);
 
   useEffect(() => {
     film.current = runFilm(root.current!);
@@ -43,25 +37,9 @@ export default function Film() {
             <Cloud className={s.cloud} name="cloud1" width={230} height={64} opacity={0.5} />
             <Cloud className={s.cloudFar} name="cloud2" width={150} height={42} opacity={0.4} />
 
-            <div className={`${s.move} ${menu ? "relative z-20" : ""}`} data-a="copy">
-              {menu && (
-                <div id="home-menu" className={s.menu}>
-                  {LINKS.map((l) => <Link key={l.label} href={l.href} onClick={() => setMenu(false)}>{l.label}</Link>)}
-                </div>
-              )}
-              <header className={`${s.wrap} ${s.header}`}>
-                <Link href="/" className="-my-3 -ml-1.5 block shrink-0"><img src="/favicon.svg" alt="Finsava" width={70} height={70} /></Link>
-                <nav aria-label="Main" className={s.nav}>
-                  {LINKS.map((l) => <Link key={l.label} href={l.href} className={s.navlink}>{l.label}</Link>)}
-                  <a href="#waitlist" className={s.cta}>Request an invite</a>
-                  <button type="button" className={s.menuButton} onClick={() => setMenu(!menu)} aria-expanded={menu} aria-controls="home-menu" aria-label={menu ? "Close menu" : "Open menu"}>
-                    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round">
-                      <path d={menu ? "M5 5l12 12M17 5L5 17" : "M3 7h16M3 15h16"} />
-                    </svg>
-                  </button>
-                </nav>
-              </header>
-              <div className={`${s.wrap} ${s.head}`} data-a="head">
+            <div className={`${s.copy} ${s.move}`} data-a="copy">
+              <SiteNav />
+              <div className={`${site.wrap} ${s.head}`} data-a="head">
                 <h1 className={s.title}>Will your lifestyle let you retire?</h1>
                 <p className={s.lede}>Retirement planning built on how you actually spend.</p>
               </div>
@@ -111,7 +89,7 @@ export default function Film() {
 
           <div className={s.beat} data-a="beat" aria-hidden="true">
             <div className={s.beathead}>
-              <div className={`${s.headrow} !items-end`}>
+              <div className={`${site.headrow} !items-end`}>
                 <div className={s.beattitle}>The Cost of Your Lifestyle</div>
                 <div className={s.beatfig}><div className={`text-label ${s.onGreen}`}>Per month</div><div className={`text-figure ${s.beattotal}`} data-a="total">$6,666.67</div></div>
               </div>
@@ -126,9 +104,9 @@ export default function Film() {
           </div>
 
           <section className={s.ledger} data-a="ledger">
-            <div className={s.wrap}>
-              <div className={s.headrow} data-a="ledgerhead">
-                <h2 className={s.h2}>Your Lifestyle Today</h2>
+            <div className={site.wrap}>
+              <div className={site.headrow} data-a="ledgerhead">
+                <h2 className={site.h2}>Your Lifestyle Today</h2>
                 <p className="text-[var(--muted)]">Monthly spending, categorized from linked accounts.</p>
               </div>
               <div className={s.cols}>

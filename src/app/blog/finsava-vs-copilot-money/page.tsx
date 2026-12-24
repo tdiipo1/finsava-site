@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import SiteFooter from "@/components/SiteFooter";
+import site from "@/components/site.module.css";
+import SiteNav from "@/components/SiteNav";
 import ShareButtons from "@/components/ShareButtons";
 import BlogHeader from "@/components/BlogHeader";
 
@@ -18,33 +21,12 @@ export const metadata: Metadata = {
 
 export default function FinsavaVsCopilotMoney() {
   return (
-    <div className="min-h-screen">
+    <div className={site.page}>
       {/* Nav */}
-      <nav className="fixed top-0 left-0 right-0 z-50 border-b border-[var(--card-border)] bg-[var(--background)]/80 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-          <Link href="/" className="flex items-center gap-2">
-            <img src="/logo-dark.svg" alt="Finsava" className="h-7 w-7" />
-            <span className="text-xl font-bold">Finsava</span>
-          </Link>
-          <div className="hidden items-center gap-8 sm:flex">
-            <Link href="/blog" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)] transition-colors">
-              Blog
-            </Link>
-            <Link href="/pricing" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)] transition-colors">
-              Pricing
-            </Link>
-            <Link
-              href="/#waitlist"
-              className="rounded-lg bg-[var(--primary)] px-4 py-2 text-sm font-medium text-white hover:bg-[var(--primary-hover)] transition-colors"
-            >
-              Join Waitlist
-            </Link>
-          </div>
-        </div>
-      </nav>
+      <div className={site.barebar}><SiteNav current="Blog" /></div>
 
       {/* Article */}
-      <article className="mx-auto max-w-3xl px-6 pt-28 pb-24">
+      <article className="mx-auto max-w-3xl px-6 pt-14 pb-24">
         <header className="mb-12">
           <BlogHeader category="Comparison" />
           <p className="text-sm text-[var(--muted)] mb-2">March 25, 2026</p>
@@ -56,7 +38,7 @@ export default function FinsavaVsCopilotMoney() {
           </p>
         </header>
 
-        <div className="prose prose-invert max-w-none space-y-8 text-[var(--muted)] leading-relaxed">
+        <div className="prose max-w-none space-y-8 text-[var(--muted)] leading-relaxed">
 
           <section>
             <h2 className="text-2xl font-semibold text-[var(--foreground)]">The Quick Version</h2>
@@ -258,9 +240,9 @@ export default function FinsavaVsCopilotMoney() {
         <div className="mt-16 text-center">
           <Link
             href="/#waitlist"
-            className="inline-flex items-center rounded-lg bg-[var(--primary)] px-8 py-3 text-lg font-medium text-white hover:bg-[var(--primary-hover)] transition-colors"
+            className="inline-flex items-center rounded-full bg-[var(--primary)] px-8 py-3 text-lg font-medium text-white hover:bg-[var(--primary-hover)] transition-colors"
           >
-            Join the Waitlist
+            Request an invite
           </Link>
           <p className="mt-3 text-sm text-[var(--muted)]">The pilot is live and invite-only — join the waitlist for your invite. Every invited account starts with a 14-day Pro trial.</p>
         </div>
@@ -271,16 +253,7 @@ export default function FinsavaVsCopilotMoney() {
       </article>
 
       {/* Footer */}
-      <footer className="border-t border-[var(--card-border)] py-8 text-center text-sm text-[var(--muted)]">
-        <div className="mx-auto max-w-6xl px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p>&copy; {new Date().getFullYear()} Finsava. All rights reserved.</p>
-          <div className="flex gap-6">
-            <Link href="/terms" className="hover:text-[var(--foreground)] transition-colors">Terms</Link>
-            <Link href="/privacy" className="hover:text-[var(--foreground)] transition-colors">Privacy</Link>
-            <Link href="/blog" className="hover:text-[var(--foreground)] transition-colors">Blog</Link>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

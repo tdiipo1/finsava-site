@@ -4,6 +4,7 @@ import { useState } from "react";
 import { AGE, DISCRETIONARY, ESSENTIAL, GOAL, GROWTH, HAVE, INCOME, NOW, SPEND, duration, total, usd, yearsAt } from "@/lib/lifestyle-plan";
 import Reveal from "./Reveal";
 import { BLUE, GREEN } from "./motion";
+import site from "../site.module.css";
 import s from "./home.module.css";
 
 const LAST = 2054;
@@ -40,10 +41,10 @@ export default function Planner() {
 
   return (
     <>
-      <Reveal className={s.section}>
-        <div className={s.wrap}>
-          <div className={s.headrow}>
-            <h2 className={s.h2}>Lifestyle Trade-Offs</h2>
+      <Reveal className={site.section}>
+        <div className={site.wrap}>
+          <div className={site.headrow}>
+            <h2 className={site.h2}>Lifestyle Trade-Offs</h2>
             <p className="text-[var(--muted)]">Working years attributable to each discretionary category.</p>
           </div>
           <div className={s.figs}>
@@ -89,10 +90,10 @@ export default function Planner() {
         </div>
       </Reveal>
 
-      <Reveal className={s.ruled}>
-        <div className={s.wrap}>
-          <div className={`${s.headrow} !items-center`}>
-            <h2 className={s.h2}>Major Purchases</h2>
+      <Reveal className={site.ruled}>
+        <div className={site.wrap}>
+          <div className={`${site.headrow} !items-center`}>
+            <h2 className={site.h2}>Major Purchases</h2>
             <div className="flex flex-wrap gap-2.5">
               {PURCHASES.map((p) => <button key={p.name} type="button" className={s.pill} aria-pressed={price === p.price} onClick={() => setPrice(p.price)}>{p.name}</button>)}
             </div>
@@ -114,7 +115,7 @@ function Figure({ label, sub, bigger, live, children }: { label: string; sub?: s
   return (
     <div aria-live={live ? "polite" : undefined}>
       <div className="text-label text-[var(--muted)]">{label}</div>
-      <div className={`text-figure ${bigger ? s.bigger : s.big}`}>{children}</div>
+      <div className={`text-figure ${bigger ? s.bigger : site.big}`}>{children}</div>
       {sub && <div className={`${s.sub} text-[var(--muted)]`}>{sub}</div>}
     </div>
   );

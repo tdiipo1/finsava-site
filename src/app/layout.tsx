@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { DM_Sans, Plus_Jakarta_Sans, Space_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import BackToTop from "@/components/BackToTop";
 import "./globals.css";
 
 // The app's three families and nothing else; roles are in globals.css.
@@ -107,6 +108,7 @@ export default function RootLayout({
       </head>
       <body className="antialiased">
         {children}
+        <BackToTop />
         <Analytics />
       </body>
     </html>

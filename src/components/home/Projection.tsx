@@ -1,6 +1,7 @@
 import { AGE, HAVE, INCOME, NOW, SPEND, usd, yearsAt } from "@/lib/lifestyle-plan";
 import Reveal from "./Reveal";
 import { GREEN } from "./motion";
+import site from "../site.module.css";
 import s from "./home.module.css";
 
 /** The chart runs 36 years across and just past the target up. */
@@ -32,13 +33,13 @@ const TARGET_TOP = ((Y(TARGET) / 340) * 100).toFixed(3) + "%";
 
 export default function Projection() {
   return (
-    <Reveal className={s.tinted}>
-      <div className={s.wrap}>
-        <h2 className={s.h2}>Retirement Projection</h2>
+    <Reveal className={site.tinted}>
+      <div className={site.wrap}>
+        <h2 className={site.h2}>Retirement Projection</h2>
         <div className={`${s.figs} ${s.rise}`}>
-          <div><div className="text-label">Retirement year</div><div className={`text-figure ${s.big}`}>{Math.floor(NOW + TYPICAL)}</div></div>
-          <div><div className="text-label">Retirement age</div><div className={`text-figure ${s.big}`}>{Math.floor(AGE + TYPICAL)}</div></div>
-          <div><div className="text-label">Target portfolio</div><div className={`text-figure ${s.big}`}>{usd(TARGET)}</div><div className={s.sub}>In today&apos;s dollars</div></div>
+          <div><div className="text-label">Retirement year</div><div className={`text-figure ${site.big}`}>{Math.floor(NOW + TYPICAL)}</div></div>
+          <div><div className="text-label">Retirement age</div><div className={`text-figure ${site.big}`}>{Math.floor(AGE + TYPICAL)}</div></div>
+          <div><div className="text-label">Target portfolio</div><div className={`text-figure ${site.big}`}>{usd(TARGET)}</div><div className={s.sub}>In today&apos;s dollars</div></div>
         </div>
         <div className={s.chart} role="img" aria-label={`Portfolio growth to the target: ${MARKETS.map((m) => `${m.year} in ${m.name.toLowerCase()} markets`).join(", ")}`}>
           <div className={s.draw}>

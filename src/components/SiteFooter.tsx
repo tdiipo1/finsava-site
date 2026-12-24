@@ -1,37 +1,26 @@
 import Link from "next/link";
+import s from "./site.module.css";
 
-/** `light` is for the home page: the full logo in its light-mode greens, at that page's width. */
-export default function SiteFooter({ light = false }: { light?: boolean }) {
+const LINKS = [
+  { label: "Features", href: "/features" },
+  { label: "How It Works", href: "/how-it-works" },
+  { label: "Pricing", href: "/pricing" },
+  { label: "Demo", href: "/demo" },
+  { label: "Blog", href: "/blog" },
+  { label: "Changelog", href: "/changelog" },
+  { label: "Privacy Policy", href: "/privacy" },
+  { label: "Terms of Service", href: "/terms" },
+];
+
+export default function SiteFooter() {
   return (
-    <footer className="border-t border-[var(--card-border)] py-8 px-6">
-      <div className={`mx-auto flex ${light ? "max-w-[1232px]" : "max-w-6xl"} flex-col items-center justify-between gap-4 sm:flex-row`}>
-        <Link href="/" className="flex items-center gap-2">
-          {light ? (
-            <img src="/favicon.svg" alt="Finsava" width={70} height={70} />
-          ) : (
-            <>
-              <img src="/logo-dark.svg" alt="" className="h-5 w-5" />
-              <span className="font-semibold">Finsava</span>
-            </>
-          )}
-        </Link>
-        <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-          <Link href="/privacy" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)] transition-colors">
-            Privacy Policy
-          </Link>
-          <Link href="/terms" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)] transition-colors">
-            Terms of Service
-          </Link>
-          <Link href="/blog" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)] transition-colors">
-            Blog
-          </Link>
-          <Link href="/changelog" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)] transition-colors">
-            Changelog
-          </Link>
-        </div>
-        <p className="text-sm text-[var(--muted)]">
-          &copy; {new Date().getFullYear()} Finsava. All rights reserved.
-        </p>
+    <footer className="border-t border-[var(--card-border)] bg-white py-8 text-[15px] text-[var(--muted)]">
+      <div className={`${s.wrap} flex flex-col items-center justify-between gap-6 lg:flex-row`}>
+        <Link href="/" className="shrink-0"><img src="/favicon.svg" alt="Finsava" width={70} height={70} /></Link>
+        <nav aria-label="Footer" className="flex flex-wrap items-center justify-center gap-x-7">
+          {LINKS.map((l) => <Link key={l.href} href={l.href} className="inline-flex min-h-11 items-center hover:text-[var(--foreground)]">{l.label}</Link>)}
+        </nav>
+        <p className="text-sm">&copy; {new Date().getFullYear()} Finsava. All rights reserved.</p>
       </div>
     </footer>
   );

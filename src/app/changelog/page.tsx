@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import SiteNav from "@/components/SiteNav";
+import PageTop from "@/components/PageTop";
+import site from "@/components/site.module.css";
 import SiteFooter from "@/components/SiteFooter";
 
 export const metadata: Metadata = {
@@ -89,17 +90,11 @@ export default async function ChangelogPage() {
   const entries = await getChangelog();
 
   return (
-    <div className="min-h-screen">
-      <SiteNav />
-
-      {/* Header */}
-      <section className="pt-32 pb-12 px-6 text-center">
-        <h1 className="text-4xl font-bold">Changelog</h1>
-        <p className="mt-3 text-[var(--muted)] text-lg">Latest updates and improvements to Finsava</p>
-      </section>
+    <div className={site.page}>
+      <PageTop title="Changelog" lede="Latest updates and improvements to Finsava" />
 
       {/* Entries */}
-      <section className="px-6 pb-24">
+      <section className="px-6 py-20">
         <div className="mx-auto max-w-3xl">
           {entries.length === 0 ? (
             <div className="rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-8 text-center">

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
-import SiteNav from "@/components/SiteNav";
+import InviteBand from "@/components/InviteBand";
+import PageTop from "@/components/PageTop";
 import SiteFooter from "@/components/SiteFooter";
+import s from "@/components/site.module.css";
 
 export const metadata: Metadata = {
   title: "Pricing — Finsava",
@@ -37,37 +39,25 @@ const proFeatures = [
 
 export default function PricingPage() {
   return (
-    <div className="min-h-screen">
-      <SiteNav current="Pricing" />
-
-      {/* Header */}
-      <section className="relative flex flex-col items-center justify-center px-6 pt-36 pb-20 text-center">
-        <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute left-1/2 top-1/3 -translate-x-1/2 -translate-y-1/2 h-[400px] w-[600px] rounded-full bg-[#47907c]/15 blur-[120px]" />
-        </div>
-        <div className="relative z-10 max-w-2xl">
-          <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
-            Simple, transparent pricing
-          </h1>
-          <p className="mt-4 text-lg text-[var(--muted)] leading-relaxed">
-            Start free with core budgeting or unlock the full FIRE planning suite with Pro.
-            No hidden fees, cancel anytime.
-          </p>
-        </div>
-      </section>
+    <div className={s.page}>
+      <PageTop
+        current="Pricing"
+        title="Simple, transparent pricing"
+        lede="Start free with core budgeting or unlock the full FIRE planning suite with Pro. No hidden fees, cancel anytime."
+      />
 
       {/* Pricing Cards */}
-      <section className="px-6 pb-24">
-        <div className="mx-auto grid max-w-4xl gap-8 lg:grid-cols-2">
+      <section className={s.section}>
+        <div className={`${s.wrap} grid gap-8 lg:grid-cols-2 lg:gap-10`}>
           {/* Basic Tier */}
-          <div className="flex flex-col rounded-2xl border border-[var(--card-border)] bg-[var(--card)] p-8">
+          <div className="flex flex-col rounded-3xl border border-[#94a3b8] p-7 sm:p-10">
             <div className="mb-8">
-              <h2 className="text-2xl font-bold">Free</h2>
+              <h2 className="text-2xl font-semibold">Free</h2>
               <div className="mt-6 flex items-baseline gap-1">
-                <span className="text-figure text-5xl">$0</span>
+                <span className={`text-figure ${s.big}`}>$0</span>
                 <span className="text-[var(--muted)]">/forever</span>
               </div>
-              <p className="mt-3 text-sm text-[var(--muted)] leading-relaxed">
+              <p className="mt-3 text-[var(--muted)]">
                 Core budgeting, bank sync, and smart categorization. No credit card required.
               </p>
             </div>
@@ -76,27 +66,27 @@ export default function PricingPage() {
 
             <a
               href="/#waitlist"
-              className="mt-auto block w-full rounded-xl border border-[var(--card-border)] bg-[var(--background)] py-3.5 text-center text-base font-semibold hover:border-[var(--muted)] transition-colors"
+              className="mt-auto flex min-h-[54px] w-full items-center justify-center rounded-full border border-[#94a3b8] font-semibold transition-colors hover:border-[var(--primary)] hover:text-[var(--link)]"
             >
-              Join Waitlist
+              Request an invite
             </a>
           </div>
 
           {/* Pro Tier */}
-          <div className="relative flex flex-col rounded-2xl border-2 border-[var(--primary)] bg-[var(--card)] p-8">
+          <div className="relative flex flex-col rounded-3xl border-2 border-[var(--primary)] p-7 sm:p-10">
             <div className="absolute -top-3.5 left-1/2 -translate-x-1/2">
-              <span className="rounded-full bg-[var(--primary)] px-4 py-1 text-xs font-semibold uppercase tracking-wider text-white">
+              <span className="text-label rounded-full bg-[var(--primary)] px-4 py-1.5 text-white">
                 Full access
               </span>
             </div>
 
             <div className="mb-8">
-              <h2 className="text-2xl font-bold">Pro</h2>
+              <h2 className="text-2xl font-semibold">Pro</h2>
               <div className="mt-6 flex items-baseline gap-1">
-                <span className="text-figure text-5xl">$9.99</span>
+                <span className={`text-figure ${s.big}`}>$9.99</span>
                 <span className="text-[var(--muted)]">/mo</span>
               </div>
-              <p className="mt-3 text-sm text-[var(--muted)] leading-relaxed">
+              <p className="mt-3 text-[var(--muted)]">
                 Full suite with AI assistant, financial planning, and investment tracking.
               </p>
             </div>
@@ -105,21 +95,19 @@ export default function PricingPage() {
 
             <a
               href="/#waitlist"
-              className="mt-auto block w-full rounded-xl bg-[var(--primary)] py-3.5 text-center text-base font-semibold text-white hover:bg-[var(--primary-hover)] transition-colors"
+              className="mt-auto flex min-h-[54px] w-full items-center justify-center rounded-full bg-[var(--primary)] font-semibold text-white transition-colors hover:bg-[var(--primary-hover)]"
             >
-              Join Waitlist
+              Request an invite
             </a>
           </div>
         </div>
       </section>
 
       {/* FAQ / Comparison */}
-      <section className="border-t border-[var(--card-border)] py-24 px-6">
-        <div className="mx-auto max-w-3xl text-center">
-          <h2 className="text-3xl font-bold sm:text-4xl">
-            Frequently asked questions
-          </h2>
-          <div className="mt-12 space-y-8 text-left">
+      <section className={s.tinted}>
+        <div className={`${s.wrap} grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-24`}>
+          <h2 className={s.h2}>Frequently Asked Questions</h2>
+          <div className="border-t border-[var(--foreground)]">
             <FaqItem
               question="What does Pro add over Free?"
               answer="Pro unlocks the full suite: Plaid bank sync (12,000+ institutions), Claude AI assistant, financial planning tools (FIRE Planning Lab, savings goals, debt payoff), investment tracking, net worth tracking, forecasting and analytics, trips and reimbursements, multi-currency support (18 currencies), and merchant cleanup. Free covers core budgeting with SimpleFin bank sync and local Gemma AI insights; Pro is the complete financial toolkit."
@@ -136,7 +124,7 @@ export default function PricingPage() {
         </div>
       </section>
 
-      {/* Footer */}
+      <InviteBand />
       <SiteFooter />
     </div>
   );
@@ -148,12 +136,12 @@ function FeatureList({ features, color }: { features: string[]; color: string })
       {features.map((feature, idx) => (
         <li
           key={feature}
-          className={`flex items-start gap-3 text-sm leading-relaxed ${
+          className={`flex items-start gap-3 text-base leading-normal ${
             idx === 0 && feature.startsWith("Everything") ? "text-[var(--muted)]" : ""
           }`}
         >
           <svg
-            className="mt-0.5 h-4 w-4 shrink-0"
+            className="mt-1 h-4 w-4 shrink-0"
             style={{ color: idx === 0 && feature.startsWith("Everything") ? "var(--muted)" : color }}
             fill="none"
             viewBox="0 0 24 24"
@@ -181,9 +169,9 @@ function FaqItem({
   answer: string;
 }) {
   return (
-    <div className="rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-6">
-      <h3 className="text-lg font-semibold">{question}</h3>
-      <p className="mt-2 text-sm text-[var(--muted)] leading-relaxed">
+    <div className="border-b border-[#cbd5e1] py-7">
+      <h3 className="text-xl font-semibold">{question}</h3>
+      <p className="mt-2.5">
         {answer}
       </p>
     </div>
