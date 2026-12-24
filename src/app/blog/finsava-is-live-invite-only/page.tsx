@@ -27,7 +27,7 @@ export default function FinsavaIsLivePost() {
       <main className="mx-auto max-w-3xl px-6 pt-32 pb-24">
         <Link
           href="/blog"
-          className="text-sm text-[var(--muted)] hover:text-white transition-colors"
+          className="text-sm text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
         >
           &larr; Back to Blog
         </Link>
@@ -57,7 +57,7 @@ export default function FinsavaIsLivePost() {
             A personal finance app built for people chasing financial
             independence: budgeting that learns from your actual spending, bank
             sync, and a FIRE Dashboard that runs a{" "}
-            <Link href="/blog/fire-dashboard-deep-dive" className="text-[var(--primary)] hover:underline">
+            <Link href="/blog/fire-dashboard-deep-dive" className="text-[var(--link)] hover:underline">
               1,000-simulation Monte Carlo
             </Link>{" "}
             over your real numbers instead of multiplying your expenses by 25 and
@@ -152,7 +152,7 @@ export default function FinsavaIsLivePost() {
 
           <p className="mt-4 leading-relaxed text-[var(--muted)]">
             Because &ldquo;free isn&apos;t really free&rdquo; is the thesis of{" "}
-            <Link href="/blog/finsava-vs-empower" className="text-[var(--primary)] hover:underline">
+            <Link href="/blog/finsava-vs-empower" className="text-[var(--link)] hover:underline">
               our most-read comparison
             </Link>
             , and the same honesty has to apply to us. Finsava costs money to run
@@ -171,7 +171,7 @@ export default function FinsavaIsLivePost() {
             </p>
             <Link
               href="/#waitlist"
-              className="mt-6 inline-block rounded-xl bg-[var(--primary)] px-8 py-3.5 text-base font-semibold text-white shadow-lg shadow-blue-500/25 hover:bg-blue-600 transition-colors"
+              className="mt-6 inline-block rounded-xl bg-[var(--primary)] px-8 py-3.5 text-base font-semibold text-white hover:bg-[var(--primary-hover)] transition-colors"
             >
               Join the Waitlist
             </Link>

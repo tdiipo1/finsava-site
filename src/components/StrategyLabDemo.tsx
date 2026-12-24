@@ -51,7 +51,7 @@ function Slider({ label, value, display, min, max, step, onChange }: {
       <input
         type="range" min={min} max={max} step={step} value={value}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="mt-2 w-full accent-[var(--primary)]"
+        className="mt-2 w-full accent-[var(--link)]"
       />
     </label>
   );
@@ -126,7 +126,7 @@ export default function StrategyLabDemo() {
               <p className="text-xs uppercase tracking-wide text-[var(--muted)]">
                 Projected at age {RETIRE_AGE}
               </p>
-              <p className="text-4xl font-bold tabular-nums">{compact(sim.atRetirement.p50)}</p>
+              <p className="text-figure text-4xl">{compact(sim.atRetirement.p50)}</p>
               <p className="mt-1 text-sm text-[var(--muted)]">
                 Typically between {compact(sim.atRetirement.p25)} and {compact(sim.atRetirement.p75)}, in
                 today&rsquo;s money.
@@ -135,7 +135,7 @@ export default function StrategyLabDemo() {
                 That supports about{" "}
                 <span className="font-semibold text-[var(--foreground)]">{usd0(sim.supportedIncome)}</span>{" "}
                 a year &mdash;{" "}
-                <span className={coversTarget ? "text-[var(--income)]" : "text-amber-400"}>
+                <span className={coversTarget ? "text-[var(--income)]" : "text-[var(--warning)]"}>
                   {coversTarget ? "more than" : "short of"} the {usd0(targetAnnual)} you want to spend
                 </span>
                 .
@@ -147,8 +147,8 @@ export default function StrategyLabDemo() {
                     sim.successPct >= 85
                       ? "text-[var(--income)]"
                       : sim.successPct >= 60
-                        ? "text-amber-400"
-                        : "text-red-400"
+                        ? "text-[var(--warning)]"
+                        : "text-[var(--expense)]"
                   }`}
                 >
                   {sim.successPct}%
@@ -177,9 +177,9 @@ export default function StrategyLabDemo() {
                 <text x={PAD_L - 6} y={yOf(v) + 3} textAnchor="end" fontSize="9" fill="var(--muted)">{compact(v)}</text>
               </g>
             ))}
-            <path d={bandPath(xs, sim.p90, sim.p10, yOf)} fill="var(--primary)" opacity="0.12" />
-            <path d={bandPath(xs, sim.p75, sim.p25, yOf)} fill="var(--primary)" opacity="0.22" />
-            <path d={linePath(xs, sim.p50, yOf)} fill="none" stroke="var(--primary)" strokeWidth="2.25" />
+            <path d={bandPath(xs, sim.p90, sim.p10, yOf)} fill="var(--link)" opacity="0.12" />
+            <path d={bandPath(xs, sim.p75, sim.p25, yOf)} fill="var(--link)" opacity="0.22" />
+            <path d={linePath(xs, sim.p50, yOf)} fill="none" stroke="var(--link)" strokeWidth="2.25" />
             {age < RETIRE_AGE && (
               <>
                 <line x1={retireX} x2={retireX} y1={PAD_T} y2={H - PAD_B}

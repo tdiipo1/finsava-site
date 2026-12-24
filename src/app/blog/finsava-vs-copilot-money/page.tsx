@@ -27,15 +27,15 @@ export default function FinsavaVsCopilotMoney() {
             <span className="text-xl font-bold">Finsava</span>
           </Link>
           <div className="hidden items-center gap-8 sm:flex">
-            <Link href="/blog" className="text-sm text-[var(--muted)] hover:text-white transition-colors">
+            <Link href="/blog" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)] transition-colors">
               Blog
             </Link>
-            <Link href="/pricing" className="text-sm text-[var(--muted)] hover:text-white transition-colors">
+            <Link href="/pricing" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)] transition-colors">
               Pricing
             </Link>
             <Link
               href="/#waitlist"
-              className="rounded-lg bg-[var(--primary)] px-4 py-2 text-sm font-medium text-white hover:bg-blue-600 transition-colors"
+              className="rounded-lg bg-[var(--primary)] px-4 py-2 text-sm font-medium text-white hover:bg-[var(--primary-hover)] transition-colors"
             >
               Join Waitlist
             </Link>
@@ -246,7 +246,7 @@ export default function FinsavaVsCopilotMoney() {
               comparison was written by the Finsava team. We&apos;ve done our best to
               be factually accurate about Copilot Money&apos;s features based on their
               public documentation as of March 2026. If you spot an error, email us at{" "}
-              <a href="mailto:support@finsava.com" className="text-[var(--primary)] hover:underline">
+              <a href="mailto:support@finsava.com" className="text-[var(--link)] hover:underline">
                 support@finsava.com
               </a>{" "}
               and we&apos;ll correct it.
@@ -258,7 +258,7 @@ export default function FinsavaVsCopilotMoney() {
         <div className="mt-16 text-center">
           <Link
             href="/#waitlist"
-            className="inline-flex items-center rounded-lg bg-[var(--primary)] px-8 py-3 text-lg font-medium text-white hover:bg-blue-600 transition-colors"
+            className="inline-flex items-center rounded-lg bg-[var(--primary)] px-8 py-3 text-lg font-medium text-white hover:bg-[var(--primary-hover)] transition-colors"
           >
             Join the Waitlist
           </Link>
@@ -275,9 +275,9 @@ export default function FinsavaVsCopilotMoney() {
         <div className="mx-auto max-w-6xl px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p>&copy; {new Date().getFullYear()} Finsava. All rights reserved.</p>
           <div className="flex gap-6">
-            <Link href="/terms" className="hover:text-white transition-colors">Terms</Link>
-            <Link href="/privacy" className="hover:text-white transition-colors">Privacy</Link>
-            <Link href="/blog" className="hover:text-white transition-colors">Blog</Link>
+            <Link href="/terms" className="hover:text-[var(--foreground)] transition-colors">Terms</Link>
+            <Link href="/privacy" className="hover:text-[var(--foreground)] transition-colors">Privacy</Link>
+            <Link href="/blog" className="hover:text-[var(--foreground)] transition-colors">Blog</Link>
           </div>
         </div>
       </footer>

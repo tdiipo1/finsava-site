@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
+import { DM_Sans, Plus_Jakarta_Sans, Space_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
+
+// The app's three families and nothing else; roles are in globals.css.
+const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-jakarta", display: "swap" });
+const dmSans = DM_Sans({ subsets: ["latin"], weight: ["300"], variable: "--font-dm-sans", display: "swap" });
+const spaceMono = Space_Mono({ subsets: ["latin"], weight: ["400"], variable: "--font-space-mono", display: "swap" });
 
 const siteUrl = "https://finsava.com";
 const siteTitle = "Finsava — AI-Powered Personal Finance";
@@ -92,7 +98,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${jakarta.variable} ${dmSans.variable} ${spaceMono.variable}`}>
       <head>
         <script
           type="application/ld+json"

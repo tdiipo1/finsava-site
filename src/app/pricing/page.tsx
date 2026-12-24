@@ -43,7 +43,7 @@ export default function PricingPage() {
       {/* Header */}
       <section className="relative flex flex-col items-center justify-center px-6 pt-36 pb-20 text-center">
         <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute left-1/2 top-1/3 -translate-x-1/2 -translate-y-1/2 h-[400px] w-[600px] rounded-full bg-blue-500/10 blur-[120px]" />
+          <div className="absolute left-1/2 top-1/3 -translate-x-1/2 -translate-y-1/2 h-[400px] w-[600px] rounded-full bg-[#47907c]/15 blur-[120px]" />
         </div>
         <div className="relative z-10 max-w-2xl">
           <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
@@ -64,7 +64,7 @@ export default function PricingPage() {
             <div className="mb-8">
               <h2 className="text-2xl font-bold">Free</h2>
               <div className="mt-6 flex items-baseline gap-1">
-                <span className="text-5xl font-bold tracking-tight">$0</span>
+                <span className="text-figure text-5xl">$0</span>
                 <span className="text-[var(--muted)]">/forever</span>
               </div>
               <p className="mt-3 text-sm text-[var(--muted)] leading-relaxed">
@@ -93,7 +93,7 @@ export default function PricingPage() {
             <div className="mb-8">
               <h2 className="text-2xl font-bold">Pro</h2>
               <div className="mt-6 flex items-baseline gap-1">
-                <span className="text-5xl font-bold tracking-tight">$9.99</span>
+                <span className="text-figure text-5xl">$9.99</span>
                 <span className="text-[var(--muted)]">/mo</span>
               </div>
               <p className="mt-3 text-sm text-[var(--muted)] leading-relaxed">
@@ -101,11 +101,11 @@ export default function PricingPage() {
               </p>
             </div>
 
-            <FeatureList features={proFeatures} color="var(--primary)" />
+            <FeatureList features={proFeatures} color="var(--link)" />
 
             <a
               href="/#waitlist"
-              className="mt-auto block w-full rounded-xl bg-[var(--primary)] py-3.5 text-center text-base font-semibold text-white shadow-lg shadow-blue-500/25 hover:bg-blue-600 transition-colors"
+              className="mt-auto block w-full rounded-xl bg-[var(--primary)] py-3.5 text-center text-base font-semibold text-white hover:bg-[var(--primary-hover)] transition-colors"
             >
               Join Waitlist
             </a>

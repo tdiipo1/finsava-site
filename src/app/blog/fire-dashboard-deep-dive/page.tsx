@@ -31,7 +31,7 @@ export default function FireDashboardDeepDivePost() {
       <main className="mx-auto max-w-3xl px-6 pt-32 pb-24">
         <Link
           href="/blog"
-          className="text-sm text-[var(--muted)] hover:text-white transition-colors"
+          className="text-sm text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
         >
           &larr; Back to Blog
         </Link>
@@ -314,7 +314,7 @@ export default function FireDashboardDeepDivePost() {
             </p>
             <Link
               href="/#waitlist"
-              className="mt-6 inline-block rounded-xl bg-[var(--primary)] px-8 py-3.5 text-base font-semibold text-white shadow-lg shadow-blue-500/25 hover:bg-blue-600 transition-colors"
+              className="mt-6 inline-block rounded-xl bg-[var(--primary)] px-8 py-3.5 text-base font-semibold text-white hover:bg-[var(--primary-hover)] transition-colors"
             >
               Join the Waitlist
             </Link>

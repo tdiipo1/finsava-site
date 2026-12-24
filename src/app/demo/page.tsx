@@ -76,7 +76,7 @@ function Kpi({ label, value, hint }: { label: string; value: string; hint?: stri
   return (
     <div className="rounded-2xl border border-[var(--card-border)] bg-[var(--card)] p-5">
       <p className="text-xs uppercase tracking-wider text-[var(--muted)]">{label}</p>
-      <p className="mt-2 text-2xl font-bold tracking-tight">{value}</p>
+      <p className="text-figure mt-2 text-2xl">{value}</p>
       {hint && <p className="mt-1 text-xs text-[var(--muted)]">{hint}</p>}
     </div>
   );
@@ -105,7 +105,7 @@ export default function DemoPage() {
           </div>
           <a
             href="/#waitlist"
-            className="shrink-0 rounded-xl bg-[var(--primary)] px-6 py-3 text-center text-sm font-semibold text-white shadow-lg shadow-blue-500/25 hover:bg-blue-600 transition-colors"
+            className="shrink-0 rounded-xl bg-[var(--primary)] px-6 py-3 text-center text-sm font-semibold text-white hover:bg-[var(--primary-hover)] transition-colors"
           >
             Join the Waitlist
           </a>
@@ -191,7 +191,7 @@ export default function DemoPage() {
             <h2 className="text-lg font-semibold">FIRE projection</h2>
             <p className="text-xs text-[var(--muted)]">Monte Carlo &middot; target {usd(snapshot.fire.fireNumber)}</p>
             <div className="mt-5 flex items-baseline gap-2">
-              <span className="text-4xl font-bold text-[var(--income)]">{snapshot.fire.probabilityPct}%</span>
+              <span className="text-figure text-4xl text-[var(--income)]">{snapshot.fire.probabilityPct}%</span>
               <span className="text-sm text-[var(--muted)]">success probability</span>
             </div>
             <dl className="mt-5 space-y-2 text-sm">
@@ -247,7 +247,7 @@ export default function DemoPage() {
           <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a
               href="/#waitlist"
-              className="rounded-xl bg-[var(--primary)] px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-500/25 hover:bg-blue-600 transition-colors"
+              className="rounded-xl bg-[var(--primary)] px-7 py-3 text-sm font-semibold text-white hover:bg-[var(--primary-hover)] transition-colors"
             >
               Join the Waitlist
             </a>

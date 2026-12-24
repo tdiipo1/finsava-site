@@ -29,8 +29,8 @@ export default function SiteNav({ current }: { current?: string }) {
               href={link.href}
               className={`text-sm transition-colors ${
                 current === link.label
-                  ? "text-white font-medium"
-                  : "text-[var(--muted)] hover:text-white"
+                  ? "text-[var(--foreground)] font-medium"
+                  : "text-[var(--muted)] hover:text-[var(--foreground)]"
               }`}
             >
               {link.label}
@@ -38,7 +38,7 @@ export default function SiteNav({ current }: { current?: string }) {
           ))}
           <Link
             href="/#waitlist"
-            className="rounded-lg bg-[var(--primary)] px-4 py-2 text-sm font-medium text-white hover:bg-blue-600 transition-colors"
+            className="rounded-lg bg-[var(--primary)] px-4 py-2 text-sm font-medium text-white hover:bg-[var(--primary-hover)] transition-colors"
           >
             Join Waitlist
           </Link>
@@ -67,8 +67,8 @@ export default function SiteNav({ current }: { current?: string }) {
               onClick={() => setOpen(false)}
               className={`block text-base py-2 transition-colors ${
                 current === link.label
-                  ? "text-white font-medium"
-                  : "text-[var(--muted)] hover:text-white"
+                  ? "text-[var(--foreground)] font-medium"
+                  : "text-[var(--muted)] hover:text-[var(--foreground)]"
               }`}
             >
               {link.label}
@@ -77,7 +77,7 @@ export default function SiteNav({ current }: { current?: string }) {
           <Link
             href="/#waitlist"
             onClick={() => setOpen(false)}
-            className="block w-full text-center rounded-lg bg-[var(--primary)] px-4 py-3 text-base font-medium text-white hover:bg-blue-600 transition-colors"
+            className="block w-full text-center rounded-lg bg-[var(--primary)] px-4 py-3 text-base font-medium text-white hover:bg-[var(--primary-hover)] transition-colors"
           >
             Join Waitlist
           </Link>

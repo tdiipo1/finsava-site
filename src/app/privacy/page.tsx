@@ -82,7 +82,7 @@ export default function PrivacyPolicy() {
                   href="https://vercel.com/legal/privacy-policy"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[var(--primary)] hover:underline"
+                  className="text-[var(--link)] hover:underline"
                 >
                   Vercel&apos;s Privacy Policy
                 </a>
@@ -97,7 +97,7 @@ export default function PrivacyPolicy() {
                   href="https://www.simplefin.org/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[var(--primary)] hover:underline"
+                  className="text-[var(--link)] hover:underline"
                 >
                   SimpleFin&apos;s website
                 </a>
@@ -123,7 +123,7 @@ export default function PrivacyPolicy() {
                   href="https://plaid.com/legal/end-user-privacy-policy/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[var(--primary)] hover:underline"
+                  className="text-[var(--link)] hover:underline"
                 >
                   Plaid&apos;s End User Privacy Policy
                 </a>
@@ -319,7 +319,7 @@ export default function PrivacyPolicy() {
                   href="https://www.anthropic.com/policies/terms-of-service"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[var(--primary)] hover:underline"
+                  className="text-[var(--link)] hover:underline"
                 >
                   Anthropic Terms of Service
                 </a>.
@@ -441,7 +441,7 @@ export default function PrivacyPolicy() {
               To exercise any of these rights, contact us at{" "}
               <a
                 href="mailto:privacy@finsava.com"
-                className="text-[var(--primary)] hover:underline"
+                className="text-[var(--link)] hover:underline"
               >
                 privacy@finsava.com
               </a>. We will respond within 30 days.
@@ -471,7 +471,7 @@ export default function PrivacyPolicy() {
               contact us at{" "}
               <a
                 href="mailto:privacy@finsava.com"
-                className="text-[var(--primary)] hover:underline"
+                className="text-[var(--link)] hover:underline"
               >
                 privacy@finsava.com
               </a>
@@ -489,8 +489,8 @@ export default function PrivacyPolicy() {
             <span className="font-semibold">Finsava</span>
           </Link>
           <div className="flex items-center gap-4 text-sm text-[var(--muted)]">
-            <Link href="/privacy" className="hover:text-white transition-colors">Privacy</Link>
-            <Link href="/terms" className="hover:text-white transition-colors">Terms</Link>
+            <Link href="/privacy" className="hover:text-[var(--foreground)] transition-colors">Privacy</Link>
+            <Link href="/terms" className="hover:text-[var(--foreground)] transition-colors">Terms</Link>
           </div>
           <p className="text-sm text-[var(--muted)]">
             &copy; {new Date().getFullYear()} Finsava. All rights reserved.

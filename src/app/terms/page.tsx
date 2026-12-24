@@ -65,7 +65,7 @@ export default function TermsOfService() {
               separate license. For licensing inquiries, contact{" "}
               <a
                 href="mailto:legal@finsava.com"
-                className="text-[var(--primary)] hover:underline"
+                className="text-[var(--link)] hover:underline"
               >
                 legal@finsava.com
               </a>
@@ -381,7 +381,7 @@ export default function TermsOfService() {
                   href="https://plaid.com/legal/end-user-privacy-policy/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[var(--primary)] hover:underline"
+                  className="text-[var(--link)] hover:underline"
                 >
                   Plaid&apos;s End User Privacy Policy
                 </a>.
@@ -491,7 +491,7 @@ export default function TermsOfService() {
               If you have any questions about these Terms, please contact us at{" "}
               <a
                 href="mailto:legal@finsava.com"
-                className="text-[var(--primary)] hover:underline"
+                className="text-[var(--link)] hover:underline"
               >
                 legal@finsava.com
               </a>
@@ -509,8 +509,8 @@ export default function TermsOfService() {
             <span className="font-semibold">Finsava</span>
           </Link>
           <div className="flex items-center gap-4 text-sm text-[var(--muted)]">
-            <Link href="/privacy" className="hover:text-white transition-colors">Privacy</Link>
-            <Link href="/terms" className="hover:text-white transition-colors">Terms</Link>
+            <Link href="/privacy" className="hover:text-[var(--foreground)] transition-colors">Privacy</Link>
+            <Link href="/terms" className="hover:text-[var(--foreground)] transition-colors">Terms</Link>
           </div>
           <p className="text-sm text-[var(--muted)]">
             &copy; {new Date().getFullYear()} Finsava. All rights reserved.

@@ -27,7 +27,7 @@ export default function FinsavaVsYnab() {
       <main className="mx-auto max-w-3xl px-6 pt-32 pb-24">
         <Link
           href="/blog"
-          className="text-sm text-[var(--muted)] hover:text-white transition-colors"
+          className="text-sm text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
         >
           &larr; Back to Blog
         </Link>
@@ -56,12 +56,12 @@ export default function FinsavaVsYnab() {
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             <div className="rounded-lg border border-[var(--card-border)] bg-[var(--card)] p-5">
               <p className="font-semibold text-[var(--foreground)]">Finsava</p>
-              <p className="mt-2 text-3xl font-bold text-[var(--income)]">$9.99/mo</p>
+              <p className="text-figure mt-2 text-3xl text-[var(--income)]">$9.99/mo</p>
               <p className="mt-1 text-xs text-[var(--muted)]">Pro &middot; Free tier available &middot; 14-day trial</p>
             </div>
             <div className="rounded-lg border border-[var(--card-border)] bg-[var(--card)] p-5">
               <p className="font-semibold text-[var(--foreground)]">YNAB</p>
-              <p className="mt-2 text-3xl font-bold">$14.99/mo</p>
+              <p className="text-figure mt-2 text-3xl">$14.99/mo</p>
               <p className="mt-1 text-xs text-[var(--muted)]">Or $109/year &middot; 34-day trial</p>
             </div>
           </div>
@@ -244,7 +244,7 @@ export default function FinsavaVsYnab() {
             </p>
             <Link
               href="/#waitlist"
-              className="mt-6 inline-block rounded-xl bg-[var(--primary)] px-8 py-3.5 text-base font-semibold text-white shadow-lg shadow-blue-500/25 hover:bg-blue-600 transition-colors"
+              className="mt-6 inline-block rounded-xl bg-[var(--primary)] px-8 py-3.5 text-base font-semibold text-white hover:bg-[var(--primary-hover)] transition-colors"
             >
               Join the Waitlist
             </Link>

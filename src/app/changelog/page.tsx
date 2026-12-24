@@ -122,13 +122,13 @@ export default async function ChangelogPage() {
                       <div className="flex items-center gap-3 mb-2">
                         <time className="text-xs text-[var(--muted)]">{formatDate(entry.date)}</time>
                         {entry.type === "release" && (
-                          <span className="rounded-full bg-[var(--primary)]/20 px-2 py-0.5 text-xs font-medium text-blue-400">
+                          <span className="rounded-full bg-[var(--primary)]/20 px-2 py-0.5 text-xs font-medium text-[var(--link)]">
                             Release
                           </span>
                         )}
                       </div>
                       <a href={entry.url} target="_blank" rel="noopener noreferrer"
-                        className="text-lg font-semibold hover:text-[var(--primary)] transition-colors">
+                        className="text-lg font-semibold hover:text-[var(--link)] transition-colors">
                         {entry.title}
                       </a>
                       {entry.body && (

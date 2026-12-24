@@ -8,15 +8,15 @@ interface BlogHeaderProps {
 
 const CATEGORY_GRADIENTS: Record<string, { gradient: string; icon: string }> = {
   "FIRE Planning": {
-    gradient: "from-orange-500/20 via-amber-500/15 to-transparent",
+    gradient: "from-[#1f8a6d]/35 via-[#14705f]/20 to-transparent",
     icon: "🔥",
   },
   "Comparison": {
-    gradient: "from-blue-500/20 via-indigo-500/15 to-transparent",
+    gradient: "from-[#6fa7f2]/20 via-[#2563eb]/15 to-transparent",
     icon: "⚖️",
   },
   "Money Guides": {
-    gradient: "from-emerald-500/20 via-teal-500/15 to-transparent",
+    gradient: "from-[#6dbba3]/25 via-[#2c9c80]/15 to-transparent",
     icon: "💡",
   },
 };

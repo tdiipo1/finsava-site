@@ -29,7 +29,7 @@ export default function GuardrailsVs4PercentRule() {
       <main className="mx-auto max-w-3xl px-6 pt-32 pb-24">
         <Link
           href="/blog"
-          className="text-sm text-[var(--muted)] hover:text-white transition-colors"
+          className="text-sm text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
         >
           &larr; Back to Blog
         </Link>
@@ -138,7 +138,7 @@ export default function GuardrailsVs4PercentRule() {
                   <td className="py-3 pr-4 text-[var(--foreground)]">3.5% fixed (conservative)</td>
                   <td className="py-3 px-4 text-right text-[var(--muted)]">~96%</td>
                 </tr>
-                <tr className="bg-emerald-500/5">
+                <tr className="bg-[var(--income)]/5">
                   <td className="py-3 pr-4 font-semibold text-[var(--foreground)]">4% guardrails</td>
                   <td className="py-3 px-4 text-right font-semibold text-[var(--income)]">~95-97%</td>
                 </tr>
@@ -248,7 +248,7 @@ export default function GuardrailsVs4PercentRule() {
             </p>
             <Link
               href="/#waitlist"
-              className="mt-6 inline-block rounded-xl bg-[var(--primary)] px-8 py-3.5 text-base font-semibold text-white shadow-lg shadow-blue-500/25 hover:bg-blue-600 transition-colors"
+              className="mt-6 inline-block rounded-xl bg-[var(--primary)] px-8 py-3.5 text-base font-semibold text-white hover:bg-[var(--primary-hover)] transition-colors"
             >
               Join the Waitlist
             </Link>

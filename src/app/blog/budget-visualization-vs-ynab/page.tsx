@@ -28,7 +28,7 @@ export default function BudgetVisualizationPost() {
       <main className="mx-auto max-w-3xl px-6 pt-32 pb-24">
       <Link
         href="/blog"
-        className="text-sm text-[var(--muted)] hover:text-white transition-colors"
+        className="text-sm text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
       >
         &larr; Back to Blog
       </Link>
@@ -145,7 +145,7 @@ export default function BudgetVisualizationPost() {
         <div className="mt-8 flex gap-4">
           <a
             href="/#waitlist"
-            className="rounded-xl bg-[var(--primary)] px-8 py-3 font-semibold text-white hover:bg-blue-600 transition-colors"
+            className="rounded-xl bg-[var(--primary)] px-8 py-3 font-semibold text-white hover:bg-[var(--primary-hover)] transition-colors"
           >
             Join the Waitlist
           </a>
