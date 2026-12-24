@@ -1,16 +1,20 @@
 import SiteNav from "./SiteNav";
 import s from "./site.module.css";
 
+export const CLOUD = "M22 64a20 20 0 0 1 4-39 34 34 0 0 1 62-9 26 26 0 0 1 44 10 22 22 0 0 1 32 12 13 13 0 0 1 46 26z";
+
 /** The top of every page but home: header, title and one line, over the home page's sky and hills. */
 export default function PageTop({ current, title, lede, children }: {
   current?: string; title: string; lede: string; children?: React.ReactNode;
 }) {
   return (
     <div className={s.top}>
+      <svg className={s.topcloud} aria-hidden="true" viewBox="0 0 230 64"><path d={CLOUD} fill="#fff" opacity={0.5} /></svg>
+      <svg className={s.topcloudFar} aria-hidden="true" viewBox="0 0 230 64"><path d={CLOUD} fill="#fff" opacity={0.4} /></svg>
       <SiteNav current={current} />
-      <div className={`${s.wrap} pt-[clamp(36px,5vw,72px)]`}>
+      <div className={`${s.wrap} ${s.tophead}`}>
         <h1 className={s.toptitle}>{title}</h1>
-        <p className="mt-5 max-w-2xl text-balance text-lg sm:text-xl">{lede}</p>
+        <p className="mt-5 max-w-5xl text-balance text-lg sm:text-xl">{lede}</p>
         {children && <div className="mt-8">{children}</div>}
       </div>
       <svg className={s.hills} aria-hidden="true" viewBox="0 0 1440 88" preserveAspectRatio="none">

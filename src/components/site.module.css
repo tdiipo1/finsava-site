@@ -18,11 +18,16 @@
 .menu { display: none; }
 
 /* The top of every page but home: the same sky and hills, standing still */
-.top { position: relative; overflow: hidden; background: linear-gradient(#e3f0eb 0%, #bddccf 100%); padding-bottom: clamp(104px, 11vw, 152px); }
+.top { --top: clamp(176px, 30svh, 300px); position: relative; overflow: hidden; background: linear-gradient(#e3f0eb 0%, #bddccf 100%); padding-bottom: clamp(104px, 11vw, 152px); }
+/* Room under the menu, as on the home page. 82px is the header. */
+.tophead { position: relative; padding-top: calc(var(--top) - 82px); }
+.topcloud { position: absolute; left: 62%; top: calc(82px + (var(--top) - 82px) * 0.42); width: clamp(120px, 16vw, 230px); }
+.topcloudFar { position: absolute; left: 12%; top: calc(82px + (var(--top) - 82px) * 0.14); width: clamp(84px, 10vw, 150px); }
 .toptitle { font-size: clamp(42px, 6vw, 84px); line-height: 1.04; letter-spacing: -0.04em; font-weight: 600; text-wrap: balance; }
 .hills { position: absolute; left: 0; bottom: -1px; width: 100%; height: clamp(56px, 6vw, 88px); }
 
 /* Reading pages: articles and legal */
+.read { padding-top: clamp(64px, 12svh, 120px); }
 .barebar { border-bottom: 1px solid var(--card-border); }
 
 /* Sections */

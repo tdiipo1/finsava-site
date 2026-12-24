@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { DISCRETIONARY, ESSENTIAL, GOAL, type Line, total, usd } from "@/lib/lifestyle-plan";
 import SiteNav from "../SiteNav";
+import { CLOUD } from "../PageTop";
 import { runFilm, xAt } from "./film";
 import { BLUE, GREEN, HILLS } from "./motion";
 import site from "../site.module.css";
@@ -14,7 +15,6 @@ const GROUPS = [
 ];
 const WIDEST = Math.max(...ESSENTIAL.map((l) => l.monthly));
 const percent = (n: number) => (n * 100).toFixed(3) + "%";
-const CLOUD = "M22 64a20 20 0 0 1 4-39 34 34 0 0 1 62-9 26 26 0 0 1 44 10 22 22 0 0 1 32 12 13 13 0 0 1 46 26z";
 
 export default function Film() {
   const root = useRef<HTMLDivElement>(null);
@@ -39,9 +39,9 @@ export default function Film() {
 
             <div className={`${s.copy} ${s.move}`} data-a="copy">
               <SiteNav />
-              <div className={`${site.wrap} ${s.head}`} data-a="head">
+              <div className={`${site.wrap} ${s.head}`}>
                 <h1 className={s.title}>Will your lifestyle let you retire?</h1>
-                <p className={s.lede}>Retirement planning built on how you actually spend.</p>
+                <p className={s.lede} data-a="lede">Retirement planning built on how you actually spend.</p>
               </div>
             </div>
 

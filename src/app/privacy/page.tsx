@@ -16,7 +16,7 @@ export default function PrivacyPolicy() {
       <div className={site.barebar}><SiteNav /></div>
 
       {/* Content */}
-      <main className="mx-auto max-w-3xl px-6 pt-14 pb-24">
+      <main className={`mx-auto max-w-3xl px-6 pb-24 ${site.read}`}>
         <h1 className="text-4xl font-bold sm:text-5xl">Privacy Policy</h1>
         <p className="mt-4 text-sm text-[var(--muted)]">
           Last updated: March 19, 2026

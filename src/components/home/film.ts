@@ -1,4 +1,4 @@
-import { AGE, DISCRETIONARY, ESSENTIAL, NOW, PLANS, balanceAt, total, usd } from "@/lib/lifestyle-plan";
+import { AGE, DISCRETIONARY, ESSENTIAL, GOAL, NOW, PLANS, balanceAt, total, usd } from "@/lib/lifestyle-plan";
 import { BLUE, BLUE_LIT, FILM, GREEN, GREEN_LIT, clamp, ease, mix, px, shade, span } from "./motion";
 
 /** Seconds in one play of the opening scene. */
@@ -86,7 +86,10 @@ export function runFilm(root: HTMLElement) {
     el("light").style.opacity = clamp(s.light + set * 0.6, 0, 1).toFixed(3);
 
     // Everything between the headline and the ground scales to the room there is.
-    const head = el("head"), free = H - G - head.offsetTop - head.offsetHeight;
+    // Where the sun only ever rests clear of the line under the headline, it may stand beside that line.
+    const lede = el("lede"), ledeRight = lede.offsetLeft + lede.offsetWidth;
+    const half = phone ? 72 : 80, beside = xAt(GOAL) * W - half > ledeRight + 16;
+    const under = H - G - lede.offsetTop - lede.offsetHeight, free = beside ? H - G - lede.offsetTop + 8 : under;
     const nextK = clamp(free / 320, 0.45, 1).toFixed(3);
     if (k !== nextK) el("stage").style.setProperty("--k", (k = nextK));
     const D = clamp(free * 0.46, 72, phone ? 104 : 140), low = clamp(free - D - 78, 10, 62);
@@ -96,9 +99,10 @@ export function runFilm(root: HTMLElement) {
     const disc = el("disc").style;
     disc.width = disc.height = px(D);
     disc.left = px(-D / 2);
-    const label = el("sunlabel").style, half = phone ? 72 : 80;
+    const label = el("sunlabel").style;
     label.bottom = px(D + 6);
-    label.opacity = (s.ink * (1 - set)).toFixed(3);
+    const passes = beside && under < altitude + D + 78 ? span(X - half - ledeRight, 0, 60) : 1;
+    label.opacity = (s.ink * (1 - set) * passes).toFixed(3);
     label.transform = `translateX(${px(clamp(X, half + 16, W - half - 16) - X)})`;
     el("halo").style.transform = `scale(${(0.86 + 0.14 * s.glow + 0.02 * Math.sin(drift * 1.3)).toFixed(3)})`;
     el("halo2").style.transform = `scale(${(0.6 + 0.4 * s.glow + 0.03 * Math.sin(drift * 1.3 + 0.8)).toFixed(3)})`;

@@ -26,7 +26,7 @@ export default function FinsavaVsCopilotMoney() {
       <div className={site.barebar}><SiteNav current="Blog" /></div>
 
       {/* Article */}
-      <article className="mx-auto max-w-3xl px-6 pt-14 pb-24">
+      <article className={`mx-auto max-w-3xl px-6 pb-24 ${site.read}`}>
         <header className="mb-12">
           <BlogHeader category="Comparison" />
           <p className="text-sm text-[var(--muted)] mb-2">March 25, 2026</p>

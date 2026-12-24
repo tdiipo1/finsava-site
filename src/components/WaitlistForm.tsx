@@ -60,14 +60,14 @@ export default function WaitlistForm() {
   };
 
   return (
-    <div className="mx-auto mt-6 max-w-xl">
+    <div className="mt-6">
       <p className="text-balance text-lg leading-relaxed">
         Finsava is invite-only for now. Leave your email and we&apos;ll write when your place opens,
         with 14 days of Pro included and no credit card required.
       </p>
 
       {status === "success" || status === "duplicate" ? (
-        <div role="status" className="mt-8 rounded-2xl bg-white px-6 py-5">
+        <div role="status" className="mx-auto mt-8 max-w-xl rounded-2xl bg-white px-6 py-5">
           <p className="font-semibold">{status === "success" ? "You\u2019re on the list!" : "You\u2019re already on the waitlist!"}</p>
           <p className="mt-1 text-sm text-[var(--muted)]">
             {status === "success" ? "We\u2019ll email your invite when your wave opens up." : "We\u2019ll be in touch soon."}

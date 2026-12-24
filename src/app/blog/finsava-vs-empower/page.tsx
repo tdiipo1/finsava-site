@@ -24,7 +24,7 @@ export default function FinsavaVsEmpower() {
     <div className={site.page}>
       <div className={site.barebar}><SiteNav current="Blog" /></div>
 
-      <main className="mx-auto max-w-3xl px-6 pt-14 pb-24">
+      <main className={`mx-auto max-w-3xl px-6 pb-24 ${site.read}`}>
         <Link
           href="/blog"
           className="text-sm text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"

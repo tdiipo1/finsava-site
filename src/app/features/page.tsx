@@ -94,7 +94,7 @@ export default function FeaturesPage() {
           <div className={`${s.wrap} grid gap-12 lg:grid-cols-2 lg:gap-24`}>
             <div>
               <h2 className={s.h2}>AI Assistant</h2>
-              <p className="mt-6 max-w-md text-lg text-[var(--muted)]">
+              <p className="mt-6 max-w-xl text-lg text-[var(--muted)]">
                 Answers from your own accounts, in plain words. It can suggest changes to your
                 budget, and nothing changes until you say yes.
               </p>
@@ -137,7 +137,7 @@ function Feature({ name, plan, picture, flip = false, children }: {
     <div className={`grid items-center gap-8 lg:gap-24 ${flip ? "lg:grid-cols-[1.4fr_1fr]" : "lg:grid-cols-[1fr_1.4fr]"}`}>
       <div className={flip ? "lg:order-2" : ""}>
         <h3 className="text-3xl font-semibold tracking-tight">{name}</h3>
-        <div className="mt-4 max-w-md space-y-4 text-lg">{children}</div>
+        <div className="mt-4 max-w-xl space-y-4 text-lg">{children}</div>
         <p className="mt-6 text-sm">{plan === "Free" ? "Included in the free plan." : "Included in Pro."}</p>
       </div>
       <div>{picture}</div>

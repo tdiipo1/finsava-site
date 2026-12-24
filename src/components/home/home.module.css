@@ -2,18 +2,31 @@
 /* Opening */
 /* The phone menu opens over the scene; otherwise the hills must be free to cover the headline. */
 .copy:has([aria-expanded="true"]) { position: relative; z-index: 20; }
-.track { position: relative; --g: 196px; }
+/*
+  --top is where the headline starts: two fifths of the way down the scene, or as low as still leaves
+  the sun and its label (--clear) room above the ground (--g). --words is the height of what stands there.
+*/
+.track {
+  position: relative;
+  --g: 196px;
+  --scene: min(820px, 100vh);
+  --type: clamp(42px, min(6.5vw, 12.5vh), 96px);
+  --words: calc(1.04 * var(--type));
+  --clear: 165px;
+  --top: max(112px, min(0.4 * var(--scene), var(--scene) - var(--g) - var(--words) - var(--clear)));
+}
 .stage { position: relative; }
 .hero { position: relative; height: min(820px, 100vh); min-height: 540px; overflow: hidden; background: #cfe5dc; isolation: isolate; }
 .sky, .light { position: absolute; inset: 0; background: linear-gradient(#e3f0eb 0%, #bddccf 40%, #9fcbbb 74%); }
 .light { background: linear-gradient(#edf6f2 0%, #cfe6dc 40%, #86bfac 74%); opacity: 0.25; }
 .move { will-change: transform; }
-.cloud { position: absolute; left: 0; top: 40%; transform: translateX(120px); }
-.cloudFar { composes: cloud; top: 32%; transform: translateX(820px); }
+.cloud { position: absolute; left: 0; top: calc(82px + (var(--top) - 82px) * 0.52); transform: translateX(120px); }
+.cloudFar { composes: cloud; top: calc(82px + (var(--top) - 82px) * 0.14); transform: translateX(820px); }
 .hill { position: absolute; left: 0; width: 200%; max-width: none; display: block; will-change: transform; }
-.head { padding-top: calc(clamp(10px, 3.4vh, 40px) + 15px); }
-.title { font-size: clamp(42px, min(6.5vw, 12.5vh), 96px); line-height: 1.04; letter-spacing: -0.04em; font-weight: 600; white-space: nowrap; }
-.lede { margin-top: clamp(10px, 2vh, 20px); font-size: clamp(17px, 1.6vw, 21px); text-wrap: balance; }
+/* 82px is the header above it. */
+.head { padding-top: calc(var(--top) - 82px); }
+.title { font-size: var(--type); line-height: 1.04; letter-spacing: -0.04em; font-weight: 600; white-space: nowrap; }
+.lede { width: fit-content; margin-top: clamp(10px, 2vh, 20px); font-size: clamp(17px, 1.6vw, 21px); text-wrap: balance; }
 .sun { position: absolute; left: 0; bottom: var(--g); width: 0; height: 0; transform: translate(77vw, -60px); }
 .disc { position: absolute; left: -66px; bottom: 0; width: 132px; height: 132px; border-radius: 50%; background: #fff; }
 .halo, .haloWide { position: absolute; inset: -34%; border-radius: 50%; background: rgb(255 255 255 / 0.28); }
@@ -122,10 +135,14 @@
   .row { height: clamp(29px, 4.7vh, 42px); }
   .hud { grid-template-columns: 1.2fr auto auto auto auto; gap: 16px 28px; }
 }
-@media (max-width: 899px) { .title { white-space: normal; text-wrap: balance; } }
+/* Two lines of headline, and the sun passes beneath the line under it. */
+@media (max-width: 899px) {
+  .title { white-space: normal; text-wrap: balance; }
+  .track { --words: calc(2.08 * var(--type) + 64px); }
+}
 @media (max-height: 640px) and (min-width: 761px) { .track { --g: 158px; } }
 @media (max-width: 760px) {
-  .track { --g: 226px; }
+  .track { --g: 200px; --scene: 760px; }
   .hero { height: 760px; }
   .ledger { padding: 72px 0; }
   .hud { grid-template-columns: 1fr 1fr; gap: 14px 20px; }
@@ -148,7 +165,7 @@
 
 /* The scrolling version. Last, so it wins over the sizes above. Keep this query the same as FILM in motion.ts. */
 @media (prefers-reduced-motion: no-preference) and (max-height: 1500px) and (scripting: enabled) {
-  .track { height: 380vh; height: 380svh; }
+  .track { height: 380vh; height: 380svh; --scene: max(540px, 100svh); }
   .stage { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 540px; overflow: hidden; }
   .hero { position: absolute; inset: 0; height: auto; }
   /* The film layers sit over the header, so they must never take a press. */

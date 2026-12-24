@@ -228,7 +228,7 @@ export default function DemoPage() {
         {/* CTA */}
         <section className="mt-10 rounded-2xl border border-[var(--card-border)] bg-[var(--card)] p-8 text-center">
           <h2 className="text-xl font-semibold">Ready for the real thing?</h2>
-          <p className="mx-auto mt-2 max-w-md text-sm text-[var(--muted)]">
+          <p className="mx-auto mt-2 max-w-3xl text-balance text-sm text-[var(--muted)]">
             Connect your bank and your finances organize themselves. Free to start, Pro $9.99/mo with
             a 14-day free trial.
           </p>
