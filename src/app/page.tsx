@@ -2,13 +2,18 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import AppPicture from "@/components/AppPicture";
 import SiteFooter from "@/components/SiteFooter";
-import SiteNav from "@/components/SiteNav";
-import WaitlistSection from "@/components/WaitlistSection";
+import WaitlistForm from "@/components/WaitlistForm";
+import Closing from "@/components/home/Closing";
+import Film from "@/components/home/Film";
+import Planner from "@/components/home/Planner";
+import Projection from "@/components/home/Projection";
+import Reveal from "@/components/home/Reveal";
+import s from "@/components/home/home.module.css";
 import { getLatestPosts } from "@/lib/blog-posts";
 
-const title = "Finsava: See When You Can Retire and Where Your Money Goes";
+const title = "Finsava: Will Your Lifestyle Let You Retire?";
 const description =
-  "Finsava brings your accounts together, shows you where your money goes, and tells you in plain English whether you are on track to retire. Free to use, or $9.99 a month for Pro.";
+  "Finsava shows what your lifestyle costs, when it lets you retire, and what each choice is worth. Retirement planning built on how you actually spend. Free to use, or $9.99 a month for Pro.";
 
 export const metadata: Metadata = {
   title,
@@ -38,11 +43,13 @@ const STEPS = [
   { title: "See where you stand", text: "Your spending is sorted for you, and your retirement date is ready to explore." },
 ];
 
-const PROMISES = [
-  { title: "We never sell your data", text: "Subscriptions pay for Finsava. There are no ads, and your information is not for sale." },
-  { title: "We cannot move your money", text: "Finsava reads your balances and transactions. It has no way to make a payment or a transfer." },
-  { title: "We never see your bank password", text: "You sign in through Plaid or SimpleFin, the services that make the connection, not through us." },
-  { title: "You can leave at any time", text: "Download your data or delete your account yourself, from Settings." },
+const ASSURANCES = [
+  { title: "Tested Against Market History", text: "Every market period since 1871 and 1,000 simulated scenarios." },
+  { title: "Approval Required", text: "Budget changes proposed by the AI Assistant require your approval." },
+  { title: "No Sale of Data", text: "Subscriptions pay for Finsava. There are no ads, and your information is not for sale." },
+  { title: "Read-Only Access", text: "Finsava reads your balances and transactions. It has no way to make a payment or a transfer." },
+  { title: "Private Bank Sign-In", text: "You sign in through Plaid or SimpleFin, the services that make the connection. Finsava never sees your bank password." },
+  { title: "Full Control of Your Records", text: "Download your data or delete your account yourself, from Settings." },
 ];
 
 const QUESTIONS = [
@@ -52,279 +59,222 @@ const QUESTIONS = [
   { q: "When can I start?", a: "Finsava is invite-only for now. We invite people from the waitlist in waves. Every invite includes 14 days of Pro, with no credit card." },
 ];
 
-const primary = "inline-block rounded-xl bg-[var(--primary)] px-7 py-3.5 text-center text-base font-semibold text-white transition-colors hover:bg-blue-600";
-const secondary = "inline-block rounded-xl border border-[var(--card-border)] px-7 py-3.5 text-center text-base font-medium transition-colors hover:border-[var(--muted)]";
-const section = "border-t border-[var(--card-border)] py-16 sm:py-28";
-/** The same measure and gutters as SiteNav, so the page starts under the logo. */
-const measure = "mx-auto max-w-6xl px-6";
-const heading = "text-3xl font-semibold tracking-tight sm:text-4xl";
+const link = "text-[var(--link)] underline-offset-4 hover:underline";
 
 export default function Home() {
   const latestPosts = getLatestPosts(2);
   return (
-    <div className="min-h-screen">
-      <SiteNav />
-
+    <div className={`theme-light ${s.page}`}>
       <main>
-        {/* Hero */}
-        <section className="pb-16 pt-28 sm:pb-28 sm:pt-40">
-          <div className={`${measure} grid items-center gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16`}>
-            <div>
-              <h1 className="text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl xl:text-6xl">
-                <span className="block text-balance">See when you can retire.</span>
-                <span className="block text-balance">Know what you can spend today.</span>
-              </h1>
-              <p className="mt-6 max-w-lg text-lg leading-relaxed text-[var(--muted)]">
-                Finsava brings your accounts together, shows you where your money goes, and tells
-                you in plain English whether you are on track.
-              </p>
-              <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-                <a href="#waitlist" className={primary}>Join the Waitlist</a>
-                <Link href="/demo" className={secondary}>Try the Demo</Link>
-              </div>
-              <p className="mt-6 text-sm leading-relaxed text-[var(--muted)]">
-                Free to use, or $9.99 a month for Pro.
-                <br />
-                Invites go out in waves, each with 14 days of Pro and no credit card.
-              </p>
-            </div>
-            <figure>
-              <AppPicture
-                eager
-                alt="Finsava's retirement screen. It reads: You are on track to retire in 21 years, in 2047, with $1,800,000 in today's dollars. A chart beneath shows savings growing in strong, typical and weak markets."
-                wide={{ src: "/app/retire.webp", width: 1400, height: 1140 }}
-                phone={{ src: "/app/retire-phone.webp", width: 760, height: 1110 }}
-              />
-              <figcaption className="mt-3 text-sm text-[var(--muted)]">Finsava, with sample data.</figcaption>
-            </figure>
-          </div>
-        </section>
+        <Film />
+        <Projection />
+        <Planner />
 
-        {/* What it answers */}
-        <section id="features" className={section}>
-          <div className={measure}>
-            <h2 className={`max-w-2xl ${heading}`}>The questions you actually have about your money</h2>
-            <div className="mt-12 space-y-16 sm:mt-16 sm:space-y-32">
-              <Answer
+        {/* The app itself */}
+        <section id="features" className={s.tinted}>
+          <div className={s.wrap}>
+            <div className={s.headrow}>
+              <h2 className={s.h2}>Inside Finsava</h2>
+              <p className="text-[var(--muted)]">Finsava, with sample data.</p>
+            </div>
+            <div className="mt-14 space-y-20 sm:mt-20 lg:space-y-36">
+              <Feature
                 plan="Pro"
-                question="When can I retire?"
-                picture={<AppPicture className="mx-auto max-w-[380px]" alt="Three sliders: total portfolio, annual expenses and savings rate." wide={{ src: "/app/change.webp", width: 760, height: 820 }} />}
+                name="Retirement Planning"
+                picture={<AppPicture alt="Finsava's retirement screen. It reads: You are on track to retire in 21 years, in 2047, with $1,800,000 in today's dollars. A chart beneath shows savings growing in strong, typical and weak markets." wide={{ src: "/app/retire.webp", width: 1400, height: 1140 }} phone={{ src: "/app/retire-phone.webp", width: 760, height: 1110 }} />}
               >
                 <p>You get a year, an amount, and how likely you are to get there.</p>
-                <p>
-                  Then ask what would change it. Save a little more, spend a little less, retire
-                  somewhere cheaper, add Social Security or a child. The date moves as you do.
-                </p>
-              </Answer>
-              <Answer
+              </Feature>
+              <Feature
                 flip
+                plan="Pro"
+                name="Plan Variables"
+                picture={<AppPicture className="mx-auto max-w-[440px]" alt="Three sliders: total portfolio, annual expenses and savings rate." wide={{ src: "/app/change.webp", width: 760, height: 820 }} />}
+              >
+                <p>Save a little more, spend a little less, retire somewhere cheaper, add Social Security or a child. The date moves as you do.</p>
+              </Feature>
+              <Feature
                 plan="Free"
-                question="Where does it all go?"
+                name="Spending Overview"
                 picture={<AppPicture alt="Income, expenses and what is left for the month, above a chart of income against expenses for each month of the year." wide={{ src: "/app/spending.webp", width: 1370, height: 1080 }} phone={{ src: "/app/spending-phone.webp", width: 760, height: 1240 }} />}
               >
                 <p>Every account in one place, with each purchase sorted into a category for you.</p>
                 <p>If one lands in the wrong place, correct it once. Finsava remembers the next time.</p>
-              </Answer>
-              <Answer
+              </Feature>
+              <Feature
+                flip
                 plan="Free"
-                question="Can I afford it this month?"
+                name="Budget"
                 picture={<AppPicture alt="A budget list showing what was spent against the limit for shopping, groceries, travel, dining and more. Shopping is over its limit, in red." wide={{ src: "/app/budget.webp", width: 1370, height: 720 }} phone={{ src: "/app/budget-phone.webp", width: 760, height: 730 }} />}
               >
                 <p>Set a limit for the things that matter. See what is left, and what is running over, while there is still time to do something about it.</p>
                 <p>Not sure where to set them? Finsava suggests limits from what you normally spend.</p>
-              </Answer>
-              <Answer
-                flip
+              </Feature>
+              <Feature
                 plan="Pro"
-                question="What am I still paying for?"
+                name="Subscriptions"
                 picture={<AppPicture alt="A list of subscriptions with what each one costs per charge and per year, and when it is next due." wide={{ src: "/app/subscriptions.webp", width: 1370, height: 890 }} phone={{ src: "/app/subscriptions-phone.webp", width: 760, height: 840 }} />}
               >
                 <p>Finsava finds your subscriptions and regular bills, and adds up what each one costs you in a year.</p>
                 <p>You see what is due next, and when a price has gone up.</p>
-              </Answer>
-              <Answer
+              </Feature>
+              <Feature
+                flip
                 plan="Pro"
-                question="What am I worth?"
+                name="Net Worth"
                 picture={<AppPicture alt="Net worth, assets, liabilities and cash, above a bar showing how much is in cash, property, investments and vehicles." wide={{ src: "/app/networth.webp", width: 1370, height: 1160 }} phone={{ src: "/app/networth-phone.webp", width: 760, height: 1120 }} />}
               >
                 <p>Your home, savings, investments and loans, in one number.</p>
                 <p>Finsava keeps it up to date as your balances change, so you can watch it grow.</p>
-              </Answer>
+              </Feature>
             </div>
+            <Link href="/demo" className={`mt-14 inline-flex min-h-11 items-center font-medium sm:mt-20 ${link}`}>Try the Demo &rarr;</Link>
           </div>
         </section>
 
-        {/* AI Assistant */}
-        <section className={section}>
-          <div className={`${measure} grid gap-10 lg:grid-cols-2 lg:gap-20`}>
+        <section className={s.section}>
+          <div className={`${s.wrap} grid gap-12 lg:grid-cols-2 lg:gap-24`}>
             <div>
-              <h2 className={heading}>Or just ask</h2>
-              <p className="mt-5 max-w-md text-lg leading-relaxed text-[var(--muted)]">
-                The AI Assistant answers from your own accounts, in your own words. It can suggest
-                changes to your budget, and nothing changes until you say yes.
+              <h2 className={s.h2}>AI Assistant</h2>
+              <p className="mt-6 max-w-md text-lg text-[var(--muted)]">
+                Answers from your own accounts, in plain words. It can suggest changes to your
+                budget, and nothing changes until you say yes.
               </p>
-              <p className="mt-5 text-sm text-[var(--muted)]">
-                Included in Pro. For information and education only.
-              </p>
+              <p className="mt-6 text-sm text-[var(--muted)]">Included in Pro. For information and education only.</p>
             </div>
-            <ul className="divide-y divide-[var(--card-border)] border-y border-[var(--card-border)] text-lg">
+            <ul className="border-t border-[var(--foreground)] text-xl font-medium">
               {["How much did we spend on travel this year?", "Why was last month so expensive?", "Where could I find another $300 a month?"].map((q) => (
-                <li key={q} className="py-5">&ldquo;{q}&rdquo;</li>
+                <li key={q} className="border-b border-[var(--card-border)] py-6">&ldquo;{q}&rdquo;</li>
               ))}
             </ul>
           </div>
         </section>
 
-        {/* Also included */}
-        <section className={section}>
-          <div className={measure}>
-            <h2 className={heading}>Also included</h2>
-            <dl className="mt-10 grid gap-x-12 gap-y-6 sm:mt-12 sm:grid-cols-2 sm:gap-y-10 lg:grid-cols-4">
+        <section className={s.ruled}>
+          <div className={s.wrap}>
+            <h2 className={s.h2}>Also Included</h2>
+            <dl className={`${s.quads} ${s.gap}`}>
               {ALSO.map((f) => (
                 <div key={f.name}>
-                  <dt className="font-semibold">{f.name} <PlanTag plan={f.plan} /></dt>
-                  <dd className="mt-2 text-[var(--muted)] leading-relaxed">{f.what}</dd>
+                  <dt className="text-xl font-semibold">{f.name}</dt>
+                  <dd className="text-label mt-2 text-[var(--muted)]">{f.plan}</dd>
+                  <dd className="mt-3 text-[var(--muted)]">{f.what}</dd>
                 </div>
               ))}
             </dl>
           </div>
         </section>
 
-        {/* How it works */}
-        <section id="how-it-works" className={section}>
-          <div className={measure}>
-            <h2 className={heading}>How it works</h2>
-            <ol className="mt-12 grid gap-10 sm:grid-cols-3 sm:gap-12">
-              {STEPS.map((s, i) => (
-                <li key={s.title} className="border-t border-[var(--card-border)] pt-6">
-                  <p className="text-sm text-[var(--muted)]">Step {i + 1}</p>
-                  <h3 className="mt-2 text-xl font-semibold">{s.title}</h3>
-                  <p className="mt-2 text-[var(--muted)] leading-relaxed">{s.text}</p>
+        <Reveal id="how-it-works" className={s.tinted}>
+          <div className={s.wrap}>
+            <h2 className={s.h2}>How It Works</h2>
+            <ol className={`${s.columns} ${s.gap} ${s.rise}`}>
+              {STEPS.map((step, i) => (
+                <li key={step.title}>
+                  <p className="text-label">Step {i + 1}</p>
+                  <h3 className="mt-3 text-xl font-semibold">{step.title}</h3>
+                  <p className="mt-2.5">{step.text}</p>
                 </li>
               ))}
             </ol>
           </div>
-        </section>
+        </Reveal>
 
-        {/* Pricing */}
-        <section className={section}>
-          <div className={measure}>
-            <h2 className={heading}>Start free. Upgrade if it earns it.</h2>
-            <div className="mt-12 grid gap-6 md:grid-cols-2">
-              <PlanCard name="Free" price="$0" note="For as long as you like.">
+        <section id="pricing" className={s.section}>
+          <div className={s.wrap}>
+            <h2 className={s.h2}>Pricing</h2>
+            <div className={`${s.gap} grid gap-14 md:grid-cols-2 md:gap-24`}>
+              <PlanPrice name="Free" price="$0" note="For as long as you like.">
                 See your spending, set budgets and connect your banks.
-              </PlanCard>
-              <PlanCard name="Pro" price="$9.99" per="a month" note="Cancel any time.">
+              </PlanPrice>
+              <PlanPrice name="Pro" price="$9.99" per="a month" note="Cancel any time.">
                 Everything in Free, plus your retirement plan, net worth, investments,
                 subscriptions, savings goals, trips, reimbursements and the AI Assistant.
-              </PlanCard>
+              </PlanPrice>
             </div>
-            <Link href="/pricing" className="mt-8 inline-block text-[var(--primary)] hover:underline">
-              See everything in each plan &rarr;
-            </Link>
+            <Link href="/pricing" className={`mt-10 inline-flex min-h-11 items-center font-medium ${link}`}>See everything in each plan &rarr;</Link>
           </div>
         </section>
 
-        {/* Privacy */}
-        <section id="security" className={section}>
-          <div className={measure}>
-            <h2 className={heading}>Your money stays your business</h2>
-            <div className="mt-12 grid gap-x-16 gap-y-10 sm:grid-cols-2">
-              {PROMISES.map((p) => (
-                <div key={p.title}>
-                  <h3 className="text-xl font-semibold">{p.title}</h3>
-                  <p className="mt-2 max-w-md text-[var(--muted)] leading-relaxed">{p.text}</p>
+        <Reveal id="security" className={s.ruled}>
+          <div className={s.wrap}>
+            <h2 className={s.h2}>Methodology and Data Security</h2>
+            <div className={`${s.columns} ${s.gap} ${s.rise}`}>
+              {ASSURANCES.map((a) => (
+                <div key={a.title}>
+                  <h3 className="text-xl font-semibold">{a.title}</h3>
+                  <p className="mt-2.5 text-[var(--muted)]">{a.text}</p>
                 </div>
               ))}
             </div>
-            <p className="mt-10 text-[var(--muted)]">
-              The details are in our{" "}
-              <Link href="/privacy" className="text-[var(--primary)] hover:underline">privacy policy</Link>.
-            </p>
+            <Link href="/privacy" className={`mt-12 inline-flex min-h-11 items-center font-medium ${link}`}>Privacy Policy &rarr;</Link>
           </div>
-        </section>
+        </Reveal>
 
-        {/* Questions */}
-        <section className={section}>
-          <div className={`${measure} grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-20`}>
-            <h2 className={heading}>Good to know</h2>
-            <dl className="divide-y divide-[var(--card-border)] border-y border-[var(--card-border)]">
+        <section className={s.ruled}>
+          <div className={`${s.wrap} grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-24`}>
+            <h2 className={s.h2}>Common Questions</h2>
+            <dl className="border-t border-[var(--foreground)]">
               {QUESTIONS.map((x) => (
-                <div key={x.q} className="py-6">
-                  <dt className="text-lg font-semibold">{x.q}</dt>
-                  <dd className="mt-2 text-[var(--muted)] leading-relaxed">{x.a}</dd>
+                <div key={x.q} className="border-b border-[var(--card-border)] py-7">
+                  <dt className="text-xl font-semibold">{x.q}</dt>
+                  <dd className="mt-2.5 text-[var(--muted)]">{x.a}</dd>
                 </div>
               ))}
             </dl>
           </div>
         </section>
 
-        {/* Guides */}
-        <section className={section}>
-          <div className={measure}>
-            <div className="flex flex-wrap items-baseline justify-between gap-4">
-              <h2 className={heading}>From the blog</h2>
-              <Link href="/blog" className="text-[var(--primary)] hover:underline">All posts &rarr;</Link>
+        <section className={s.ruled}>
+          <div className={s.wrap}>
+            <div className={s.headrow}>
+              <h2 className={s.h2}>From the Blog</h2>
+              <Link href="/blog" className={`inline-flex min-h-11 items-center font-medium ${link}`}>All posts &rarr;</Link>
             </div>
-            <div className="mt-12 grid gap-6 sm:grid-cols-2">
+            <div className={`${s.gap} grid gap-x-16 gap-y-10 sm:grid-cols-2`}>
               {latestPosts.map((post) => (
-                <Link
-                  key={post.slug}
-                  href={`/blog/${post.slug}`}
-                  className="rounded-2xl border border-[var(--card-border)] p-7 transition-colors hover:border-[var(--muted)]"
-                >
-                  <p className="text-sm text-[var(--muted)]">{post.category}</p>
-                  <h3 className="mt-2 text-lg font-semibold">{post.title}</h3>
+                <Link key={post.slug} href={`/blog/${post.slug}`} className="group border-t border-[var(--foreground)] pt-5">
+                  <p className="text-label text-[var(--muted)]">{post.category}</p>
+                  <h3 className="mt-3 text-balance text-2xl font-semibold leading-snug underline-offset-4 group-hover:underline">{post.title}</h3>
                 </Link>
               ))}
             </div>
           </div>
         </section>
 
-        <WaitlistSection />
+        <Closing><WaitlistForm /></Closing>
       </main>
 
-      <SiteFooter />
+      <SiteFooter light />
     </div>
   );
 }
 
-function PlanTag({ plan }: { plan: Plan }) {
-  return (
-    <span className="ml-1.5 whitespace-nowrap rounded-md border border-[var(--card-border)] px-2 py-0.5 align-middle text-xs font-medium text-[var(--muted)]">
-      {plan}
-    </span>
-  );
-}
-
-/** One question a customer has, what Finsava does about it, and the screen that does it. */
-function Answer({ question, plan, picture, flip = false, children }: {
-  question: string; plan: Plan; picture: React.ReactNode; flip?: boolean; children: React.ReactNode;
+/** One part of the app and a picture of the screen that does it. */
+function Feature({ name, plan, picture, flip = false, children }: {
+  name: string; plan: Plan; picture: React.ReactNode; flip?: boolean; children: React.ReactNode;
 }) {
   return (
-    <div className={`grid items-center gap-10 lg:gap-20 ${flip ? "lg:grid-cols-[1.2fr_1fr]" : "lg:grid-cols-[1fr_1.2fr]"}`}>
+    <div className={`grid items-center gap-8 lg:gap-24 ${flip ? "lg:grid-cols-[1.4fr_1fr]" : "lg:grid-cols-[1fr_1.4fr]"}`}>
       <div className={flip ? "lg:order-2" : ""}>
-        <h3 className="text-2xl font-semibold tracking-tight sm:text-3xl">{question}</h3>
-        <div className="mt-4 max-w-md space-y-4 text-lg leading-relaxed text-[var(--muted)]">{children}</div>
-        <p className="mt-5 text-sm text-[var(--muted)]">{plan === "Free" ? "Included in the free plan." : "Included in Pro."}</p>
+        <h3 className="text-3xl font-semibold tracking-tight">{name}</h3>
+        <div className="mt-4 max-w-md space-y-4 text-lg">{children}</div>
+        <p className="mt-6 text-sm">{plan === "Free" ? "Included in the free plan." : "Included in Pro."}</p>
       </div>
       <div>{picture}</div>
     </div>
   );
 }
 
-function PlanCard({ name, price, per, note, children }: {
+function PlanPrice({ name, price, per, note, children }: {
   name: string; price: string; per?: string; note: string; children: React.ReactNode;
 }) {
   return (
-    <div className="rounded-2xl border border-[var(--card-border)] bg-[var(--card)] p-8">
-      <h3 className="text-lg font-semibold">{name}</h3>
-      <p className="mt-3">
-        <span className="text-4xl font-semibold tracking-tight">{price}</span>
-        {per && <span className="ml-2 text-[var(--muted)]">{per}</span>}
-      </p>
-      <p className="mt-1 text-sm text-[var(--muted)]">{note}</p>
-      <p className="mt-6 leading-relaxed">{children}</p>
+    <div className="border-t border-[var(--foreground)] pt-5">
+      <h3 className="text-xl font-semibold">{name}</h3>
+      <p className="mt-4 flex items-baseline gap-3"><span className={`text-figure ${s.big}`}>{price}</span>{per && <span className="text-[var(--muted)]">{per}</span>}</p>
+      <p className="mt-2 text-sm text-[var(--muted)]">{note}</p>
+      <p className="mt-6 max-w-md text-lg">{children}</p>
     </div>
   );
 }

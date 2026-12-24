@@ -8,5 +8,5 @@
     "strict": true,
     "skipLibCheck": true
   },
-  "include": ["src/lib/strategy-lab.ts"]
+  "include": ["src/lib/strategy-lab.ts", "src/lib/lifestyle-plan.ts"]
 }

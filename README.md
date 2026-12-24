@@ -6,8 +6,21 @@ Marketing site for Finsava. Next.js on Vercel, deployed from `main`.
 npm install
 npm run dev          # http://localhost:3000
 npm run build
-npm run verify:demo  # type-checks and sanity-checks the Strategy Lab demo
+npm run verify:demo  # checks the Strategy Lab demo and every figure on the home page
 ```
+
+## Colour and type
+
+The contract is at the top of `src/app/globals.css` and mirrors the app. Green
+is the logo, blue is the interface, orange is never a brand colour. Pages are
+charcoal; the home page is light (`theme-light`). Share cards use the logo's
+greens (`src/lib/og-brand.ts`).
+
+## The home page
+
+- `src/lib/lifestyle-plan.ts`: the example household and the maths behind it.
+- `src/components/home/film.ts`: the opening scene and what scrolling does to it.
+- With reduced motion, or no JavaScript, the page is shown finished and still.
 
 ## The logo
 

@@ -1,24 +1,31 @@
 import Link from "next/link";
 
-export default function SiteFooter() {
+/** `light` is for the home page: the full logo in its light-mode greens, at that page's width. */
+export default function SiteFooter({ light = false }: { light?: boolean }) {
   return (
     <footer className="border-t border-[var(--card-border)] py-8 px-6">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 sm:flex-row">
+      <div className={`mx-auto flex ${light ? "max-w-[1232px]" : "max-w-6xl"} flex-col items-center justify-between gap-4 sm:flex-row`}>
         <Link href="/" className="flex items-center gap-2">
-          <img src="/logo-dark.svg" alt="Finsava" className="h-5 w-5" />
-          <span className="font-semibold">Finsava</span>
+          {light ? (
+            <img src="/favicon.svg" alt="Finsava" width={70} height={70} />
+          ) : (
+            <>
+              <img src="/logo-dark.svg" alt="" className="h-5 w-5" />
+              <span className="font-semibold">Finsava</span>
+            </>
+          )}
         </Link>
         <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-          <Link href="/privacy" className="text-sm text-[var(--muted)] hover:text-white transition-colors">
+          <Link href="/privacy" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)] transition-colors">
             Privacy Policy
           </Link>
-          <Link href="/terms" className="text-sm text-[var(--muted)] hover:text-white transition-colors">
+          <Link href="/terms" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)] transition-colors">
             Terms of Service
           </Link>
-          <Link href="/blog" className="text-sm text-[var(--muted)] hover:text-white transition-colors">
+          <Link href="/blog" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)] transition-colors">
             Blog
           </Link>
-          <Link href="/changelog" className="text-sm text-[var(--muted)] hover:text-white transition-colors">
+          <Link href="/changelog" className="text-sm text-[var(--muted)] hover:text-[var(--foreground)] transition-colors">
             Changelog
           </Link>
         </div>

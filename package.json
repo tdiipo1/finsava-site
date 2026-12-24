@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "verify:demo": "tsc -p tsconfig.verify.json && node scripts/verify-strategy-lab.mjs"
+    "verify:demo": "tsc -p tsconfig.verify.json && node scripts/verify-strategy-lab.mjs && node scripts/verify-lifestyle-plan.mjs"
   },
   "dependencies": {
     "@tailwindcss/postcss": "^4.2.1",
