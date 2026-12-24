@@ -37,14 +37,6 @@ export default function Film() {
             <Cloud className={s.cloud} name="cloud1" width={230} height={64} opacity={0.5} />
             <Cloud className={s.cloudFar} name="cloud2" width={150} height={42} opacity={0.4} />
 
-            <div className={`${s.copy} ${s.move}`} data-a="copy">
-              <SiteNav />
-              <div className={`${site.wrap} ${s.head}`}>
-                <h1 className={s.title}>Will your lifestyle let you retire?</h1>
-                <p className={s.lede} data-a="lede">Retirement planning built on how you actually spend.</p>
-              </div>
-            </div>
-
             <Hill name="hill1" path={HILLS[0]} fill="#6dbba3" height={190} />
             <div className={`${s.sun} ${s.move}`} data-a="sun">
               <div className={s.disc} data-a="disc">
@@ -56,6 +48,15 @@ export default function Film() {
                 <div className={`text-figure ${s.sunyear}`} data-a="sunyear">2052</div>
               </div>
             </div>
+            {/* In front of the sun, so its glow never pales the headline; the nearer hills still cover it. */}
+            <div className={`${s.copy} ${s.move}`} data-a="copy">
+              <SiteNav />
+              <div className={`${site.wrap} ${s.head}`}>
+                <h1 className={s.title}>Will your lifestyle let you retire?</h1>
+                <p className={s.lede} data-a="lede">Retirement planning built on how you actually spend.</p>
+              </div>
+            </div>
+
             <Hill name="hill2" path={HILLS[1]} fill="#47907c" height={142} />
             <Hill name="hill3" path={HILLS[2]} fill="#17654f" height={92} />
             <div className={`${s.goal} ${s.move}`} data-a="goal" style={{ left: percent(xAt(GOAL + 0.5)) }}><span>Goal {GOAL}</span></div>

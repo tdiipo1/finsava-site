@@ -28,13 +28,13 @@
 .title { font-size: var(--type); line-height: 1.04; letter-spacing: -0.04em; font-weight: 600; white-space: nowrap; }
 .lede { width: fit-content; margin-top: clamp(10px, 2vh, 20px); font-size: clamp(17px, 1.6vw, 21px); text-wrap: balance; }
 .sun { position: absolute; left: 0; bottom: var(--g); width: 0; height: 0; transform: translate(77vw, -60px); }
-.disc { position: absolute; left: -66px; bottom: 0; width: 132px; height: 132px; border-radius: 50%; background: #fff; }
+.disc { position: absolute; left: -84px; bottom: 0; width: 168px; height: 168px; border-radius: 50%; background: #fff; }
 .halo, .haloWide { position: absolute; inset: -34%; border-radius: 50%; background: rgb(255 255 255 / 0.28); }
 .haloWide { inset: -72%; background: rgb(255 255 255 / 0.18); }
-.sunlabel { position: absolute; left: -100px; bottom: 140px; width: 200px; text-align: center; white-space: nowrap; }
-.suntag { font-size: 11px; line-height: 16px; font-weight: 500; }
+.sunlabel { position: absolute; left: 0; bottom: 101px; width: 134px; transform: translate(-67px, 50%); text-align: center; }
+.suntag { font-size: 11px; line-height: 13px; text-wrap: balance; font-weight: 500; }
 .sunyear { font-size: 24px; line-height: 1.05; }
-.goal { position: absolute; bottom: var(--g); height: calc(60px + 90px * var(--k, 1)); width: 0; border-left: 2px solid #fff; transform-origin: 0 100%; }
+.goal { position: absolute; bottom: var(--g); height: 134px; width: 0; border-left: 2px solid #fff; transform-origin: 0 100%; }
 .goal span { position: absolute; right: 0; top: 0; background: var(--primary); color: #fff; padding: 3px 8px; font-size: 11px; line-height: 16px; font-weight: 500; white-space: nowrap; }
 .land { position: absolute; left: 0; right: 0; bottom: 0; height: var(--g); }
 .earth { position: absolute; left: 0; right: 0; top: 0; height: 220vh; background: #0c5247; }
@@ -147,6 +147,8 @@
   .hero { height: 760px; }
   .ledger { padding: 72px 0; }
   .hud { grid-template-columns: 1fr 1fr; gap: 14px 20px; }
+  /* Room for a scenario on two lines without crowding the years above. */
+  .hudtext { font-size: 14px; line-height: 1.25; }
   .hudctl { position: absolute; right: 24px; bottom: 0; }
   .down { display: none; }
   .beatfig { text-align: left; }
