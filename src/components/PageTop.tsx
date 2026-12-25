@@ -8,10 +8,11 @@ export default function PageTop({ current, title, lede, children }: {
   current?: string; title: string; lede: string; children?: React.ReactNode;
 }) {
   return (
+    <>
+    <SiteNav current={current} />
     <div className={s.top}>
       <svg className={s.topcloud} aria-hidden="true" viewBox="0 0 230 64"><path d={CLOUD} fill="#fff" opacity={0.5} /></svg>
       <svg className={s.topcloudFar} aria-hidden="true" viewBox="0 0 230 64"><path d={CLOUD} fill="#fff" opacity={0.4} /></svg>
-      <SiteNav current={current} />
       <div className={`${s.wrap} ${s.tophead}`}>
         <h1 className={s.toptitle}>{title}</h1>
         <p className="mt-5 max-w-5xl text-balance text-lg sm:text-xl">{lede}</p>
@@ -23,5 +24,6 @@ export default function PageTop({ current, title, lede, children }: {
         <path fill="#0c5247" d="M0 78C260 62 480 84 760 74S1200 64 1440 76V88H0Z" />
       </svg>
     </div>
+    </>
   );
 }

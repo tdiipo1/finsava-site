@@ -8,7 +8,9 @@
 .cta { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: var(--primary); color: #fff; font-weight: 500; white-space: nowrap; transition: background-color 0.2s; }
 .cta:hover { background: var(--primary-hover); }
 
-/* Header */
+/* Header: 82px tall, and it holds to the top of every page while the rest scrolls beneath it. */
+.menubar { position: sticky; top: 0; z-index: 50; background: #fff; box-shadow: 0 1px var(--card-border); }
+@media (max-height: 480px) { .menubar { position: relative; } }
 .header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 18px; padding-bottom: 18px; }
 .nav { display: flex; align-items: center; gap: 36px; font-size: 15px; }
 .navlink { display: inline-flex; align-items: center; min-height: 44px; }
@@ -19,16 +21,15 @@
 
 /* The top of every page but home: the same sky and hills, standing still */
 .top { --top: clamp(176px, 30svh, 300px); position: relative; overflow: hidden; background: linear-gradient(#e3f0eb 0%, #bddccf 100%); padding-bottom: clamp(104px, 11vw, 152px); }
-/* Room under the menu, as on the home page. 82px is the header. */
+/* Room under the menu, as on the home page. The sky starts beneath the header's 82px. */
 .tophead { position: relative; padding-top: calc(var(--top) - 82px); }
-.topcloud { position: absolute; left: 62%; top: calc(82px + (var(--top) - 82px) * 0.42); width: clamp(120px, 16vw, 230px); }
-.topcloudFar { position: absolute; left: 12%; top: calc(82px + (var(--top) - 82px) * 0.14); width: clamp(84px, 10vw, 150px); }
+.topcloud { position: absolute; left: 62%; top: calc((var(--top) - 82px) * 0.42); width: clamp(120px, 16vw, 230px); }
+.topcloudFar { position: absolute; left: 12%; top: calc((var(--top) - 82px) * 0.14); width: clamp(84px, 10vw, 150px); }
 .toptitle { font-size: clamp(42px, 6vw, 84px); line-height: 1.04; letter-spacing: -0.04em; font-weight: 600; text-wrap: balance; }
 .hills { position: absolute; left: 0; bottom: -1px; width: 100%; height: clamp(56px, 6vw, 88px); }
 
 /* Reading pages: articles and legal */
 .read { padding-top: clamp(64px, 12svh, 120px); }
-.barebar { border-bottom: 1px solid var(--card-border); }
 
 /* Sections */
 .tinted { background: #eff6f3; padding: clamp(80px, 10vw, 144px) 0; }

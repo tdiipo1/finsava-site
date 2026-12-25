@@ -13,7 +13,7 @@ export default function PrivacyPolicy() {
   return (
     <div className={site.page}>
       {/* Nav */}
-      <div className={site.barebar}><SiteNav /></div>
+      <SiteNav />
 
       {/* Content */}
       <main className={`mx-auto max-w-3xl px-6 pb-24 ${site.read}`}>

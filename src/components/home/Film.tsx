@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { DISCRETIONARY, ESSENTIAL, GOAL, type Line, total, usd } from "@/lib/lifestyle-plan";
-import SiteNav from "../SiteNav";
 import { CLOUD } from "../PageTop";
 import { runFilm, xAt } from "./film";
 import { BLUE, GREEN, HILLS } from "./motion";
@@ -28,7 +28,7 @@ export default function Film() {
   useEffect(() => film.current?.setPaused(paused), [paused]);
 
   return (
-    <div ref={root}>
+    <div ref={root} className={s.film}>
       <div className={s.track} data-a="track">
         <div className={s.stage} data-a="stage">
           <section className={s.hero} data-a="hero">
@@ -44,16 +44,18 @@ export default function Film() {
                 <div className={`${s.haloWide} ${s.move}`} data-a="halo2" />
               </div>
               <div className={s.sunlabel} data-a="sunlabel">
-                <div className={s.suntag} data-a="suntag">Projected retirement</div>
+                <div className={s.suntag} data-a="suntag">Retirement in</div>
                 <div className={`text-figure ${s.sunyear}`} data-a="sunyear">2052</div>
               </div>
             </div>
             {/* In front of the sun, so its glow never pales the headline; the nearer hills still cover it. */}
             <div className={`${s.copy} ${s.move}`} data-a="copy">
-              <SiteNav />
               <div className={`${site.wrap} ${s.head}`}>
                 <h1 className={s.title}>Will your lifestyle let you retire?</h1>
-                <p className={s.lede} data-a="lede">Retirement planning built on how you actually spend.</p>
+                <div className={s.under} data-a="under">
+                  <p className={s.lede}>Retirement planning built on how you actually spend.</p>
+                  <Link href="/#waitlist" className={`${site.cta} ${s.invite}`}>Request an invite</Link>
+                </div>
               </div>
             </div>
 

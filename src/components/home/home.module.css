@@ -1,18 +1,19 @@
 /* The home page: its opening scene, charts and closing. Shared layout is in ../site.module.css. */
 /* Opening */
-/* The phone menu opens over the scene; otherwise the hills must be free to cover the headline. */
-.copy:has([aria-expanded="true"]) { position: relative; z-index: 20; }
+/* The scene runs behind the header, 82px tall. */
+.film { margin-top: -82px; }
 /*
   --top is where the headline starts: 15px above two fifths of the way down the scene, or above what leaves
-  the sun and its label (--clear) room above the ground (--g). --words is the height of what stands there.
+  the words beneath it, the sun and its label (--clear) room above the ground (--g). --words is the height of
+  what stands there.
 */
 .track {
   position: relative;
   --g: 196px;
   --scene: min(820px, 100vh);
-  --type: clamp(42px, min(6.5vw, 12.5vh), 96px);
+  --type: clamp(42px, min(6.5vw, 12.5vh), 84px);
   --words: calc(1.04 * var(--type));
-  --clear: 165px;
+  --clear: 205px;
   --top: calc(max(112px, min(0.4 * var(--scene), var(--scene) - var(--g) - var(--words) - var(--clear))) - 15px);
 }
 .stage { position: relative; }
@@ -23,17 +24,20 @@
 .cloud { position: absolute; left: 0; top: calc(82px + (var(--top) - 82px) * 0.52); transform: translateX(120px); }
 .cloudFar { composes: cloud; top: calc(82px + (var(--top) - 82px) * 0.14); transform: translateX(820px); }
 .hill { position: absolute; left: 0; width: 200%; max-width: none; display: block; will-change: transform; }
-/* 82px is the header above it. */
-.head { padding-top: calc(var(--top) - 82px); }
+.head { padding-top: var(--top); }
 .title { font-size: var(--type); line-height: 1.04; letter-spacing: -0.04em; font-weight: 600; white-space: nowrap; }
-.lede { width: fit-content; margin-top: clamp(10px, 2vh, 20px); font-size: clamp(17px, 1.6vw, 21px); text-wrap: balance; }
+.under { width: fit-content; margin-top: clamp(10px, 2vh, 20px); }
+.invite { min-height: 54px; margin-top: clamp(16px, 3.2vh, 32px); padding: 0 32px; font-size: 17px; font-weight: 600; }
+.lede { font-size: clamp(17px, 1.6vw, 21px); text-wrap: balance; }
 .sun { position: absolute; left: 0; bottom: var(--g); width: 0; height: 0; transform: translate(77vw, -60px); }
 .disc { position: absolute; left: -84px; bottom: 0; width: 168px; height: 168px; border-radius: 50%; background: #fff; }
 .halo, .haloWide { position: absolute; inset: -34%; border-radius: 50%; background: rgb(255 255 255 / 0.28); }
 .haloWide { inset: -72%; background: rgb(255 255 255 / 0.18); }
 .sunlabel { position: absolute; left: 0; bottom: 101px; width: 134px; transform: translate(-67px, 50%); text-align: center; }
-.suntag { font-size: 11px; line-height: 13px; text-wrap: balance; font-weight: 500; }
-.sunyear { font-size: 24px; line-height: 1.05; }
+/* The label's own size is the sun's, so the year keeps its share of it. */
+.sunlabel { font-size: 168px; }
+.suntag { font-size: 14px; line-height: 18px; white-space: nowrap; }
+.sunyear { font-size: 0.28em; line-height: 1.05; }
 .goal { position: absolute; bottom: var(--g); height: 134px; width: 0; border-left: 2px solid #fff; transform-origin: 0 100%; }
 .goal span { position: absolute; right: 0; top: 0; background: var(--primary); color: #fff; padding: 3px 8px; font-size: 11px; line-height: 16px; font-weight: 500; white-space: nowrap; }
 .land { position: absolute; left: 0; right: 0; bottom: 0; height: var(--g); }
@@ -70,7 +74,7 @@
 .grouptotal { font-size: clamp(22px, 2.4vw, 32px); line-height: 1.1; }
 .row { display: grid; grid-template-columns: minmax(0, 170px) minmax(0, 1fr) 92px; gap: 20px; align-items: center; height: clamp(38px, 6.6vh, 58px); border-bottom: 1px solid var(--card-border); font-size: 16px; line-height: 1.25; }
 .slot, .slotfill { display: block; height: 12px; }
-.anchor { position: absolute; bottom: 0; height: 100vh; width: 1px; pointer-events: none; }
+.anchor { scroll-margin-top: -82px; position: absolute; bottom: 0; height: 100vh; width: 1px; pointer-events: none; }
 
 .figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px clamp(24px, 4vw, 64px); margin-top: clamp(36px, 5vw, 64px); }
 .bigger { composes: big from "../site.module.css"; font-size: clamp(36px, 5.6vw, 80px); white-space: nowrap; }
@@ -141,9 +145,9 @@
   .title { white-space: normal; text-wrap: balance; }
   .track { --words: calc(2.08 * var(--type) + 64px); }
 }
-@media (max-height: 640px) and (min-width: 761px) { .track { --g: 172px; --clear: 151px; } }
+@media (max-height: 640px) and (min-width: 761px) { .track { --g: 172px; --clear: 195px; } }
 @media (max-width: 760px) {
-  .track { --g: 218px; --clear: 147px; --scene: 760px; }
+  .track { --g: 218px; --clear: 147px; --scene: 760px; --words: calc(2.08 * var(--type) + 142px); }
   .hero { height: 760px; }
   .ledger { padding: 72px 0; }
   .hud { grid-template-columns: 1fr 1fr; gap: 14px 20px; }
@@ -160,6 +164,8 @@
   .blank { display: none; }
   .figs { gap: 28px 20px; grid-template-columns: 1fr 1fr; }
 }
+/* No room for the button and the sun together: the same button stands in the header. */
+@media (max-width: 760px) and (max-height: 655px) and (prefers-reduced-motion: no-preference) { .invite { display: none; } }
 @media (prefers-reduced-motion: reduce) {
   .slide, .grow, .pop, .draw, .rise { transition: none; }
   .bob { animation: none; }
@@ -173,7 +179,7 @@
   .hero { position: absolute; inset: 0; height: auto; }
   /* The film layers sit over the header, so they must never take a press. */
   .beat, .segs { display: block; position: absolute; inset: 0; pointer-events: none; }
-  .ledger { position: absolute; inset: 0; padding: 0; display: flex; flex-direction: column; justify-content: center; clip-path: inset(100% 0 0 0); }
+  .ledger { position: absolute; inset: 0; padding: 82px 0 0; display: flex; flex-direction: column; justify-content: center; clip-path: inset(100% 0 0 0); }
   .ledger > * { width: 100%; }
   .slotfill { visibility: hidden; }
 }

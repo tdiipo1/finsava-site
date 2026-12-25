@@ -23,7 +23,7 @@ export default function FinsavaVsCopilotMoney() {
   return (
     <div className={site.page}>
       {/* Nav */}
-      <div className={site.barebar}><SiteNav current="Blog" /></div>
+      <SiteNav current="Blog" />
 
       {/* Article */}
       <article className={`mx-auto max-w-3xl px-6 pb-24 ${site.read}`}>

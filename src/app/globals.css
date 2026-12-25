@@ -61,6 +61,11 @@
   text-transform: uppercase;
 }
 
+/* A link to a section lands beneath the header. */
+html {
+  scroll-padding-top: 82px;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;

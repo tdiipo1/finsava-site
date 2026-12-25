@@ -11,7 +11,7 @@ const LINKS = [
   { label: "Blog", href: "/blog" },
 ];
 
-/** The header on every page. It takes the ground it is placed on. */
+/** The header on every page. It stays at the top while the page scrolls beneath it. */
 export default function SiteNav({ current }: { current?: string }) {
   const [open, setOpen] = useState(false);
   const links = (className?: string) =>
@@ -20,7 +20,7 @@ export default function SiteNav({ current }: { current?: string }) {
     ));
 
   return (
-    <>
+    <div className={s.menubar}>
       {open && <div id="site-menu" className={s.menu}>{links()}</div>}
       <header className={`${s.wrap} ${s.header}`}>
         <Link href="/" className="-my-3 -ml-1.5 block shrink-0"><img src="/favicon.svg" alt="Finsava" width={70} height={70} /></Link>
@@ -34,6 +34,6 @@ export default function SiteNav({ current }: { current?: string }) {
           </button>
         </nav>
       </header>
-    </>
+    </div>
   );
 }

@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 export default function FireCalculatorMonteCarloPost() {
   return (
     <div className={site.page}>
-      <div className={site.barebar}><SiteNav current="Blog" /></div>
+      <SiteNav current="Blog" />
 
       <main className={`mx-auto max-w-3xl px-6 pb-24 ${site.read}`}>
       <Link

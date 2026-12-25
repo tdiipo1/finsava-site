@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import SiteFooter from "@/components/SiteFooter";
+import SiteNav from "@/components/SiteNav";
 import WaitlistForm from "@/components/WaitlistForm";
 import Closing from "@/components/home/Closing";
 import Film from "@/components/home/Film";
@@ -31,6 +32,7 @@ const EXPLORE = [
 export default function Home() {
   return (
     <div className={s.page}>
+      <SiteNav />
       <main>
         <Film />
         <Projection />

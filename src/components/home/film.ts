@@ -86,15 +86,15 @@ export function runFilm(root: HTMLElement) {
     el("light").style.opacity = clamp(s.light + set * 0.6, 0, 1).toFixed(3);
 
     // Everything between the headline and the ground scales to the room there is.
-    // Where the sun only ever rests clear of the line under the headline, it may stand beside that line.
-    const lede = el("lede"), ledeRight = lede.offsetLeft + lede.offsetWidth;
-    const beside = xAt(GOAL) * W - 90 > ledeRight;
-    const under = H - G - lede.offsetTop - lede.offsetHeight, free = beside ? H - G - lede.offsetTop + 8 : under;
+    // Where the sun only ever rests clear of the words under the headline, it may stand beside them.
+    const words = el("under"), wordsRight = words.offsetLeft + words.offsetWidth;
+    const beside = xAt(GOAL) * W - 90 > wordsRight;
+    const under = H - G - words.offsetTop - words.offsetHeight, free = beside ? H - G - words.offsetTop + 8 : under;
     const nextK = clamp(free / 320, 0.45, 1).toFixed(3);
     if (k !== nextK) el("stage").style.setProperty("--k", (k = nextK));
     // The year and its caption sit inside the sun, above the hills that cover its foot.
     const D = clamp(free * 0.72, 116, phone ? 132 : 168), low = clamp(free - D - 8, 10, 62), middle = D * 0.6;
-    const words = el("sunlabel").offsetHeight, caption = el("suntag").offsetHeight;
+    const labelled = el("sunlabel").offsetHeight, caption = el("suntag").offsetHeight;
     const altitude = mix(-D - 10, low, s.up) + s.arc * clamp(free - low - D - 8, 0, 90) - set * (D + low + 20);
     const X = xAt(NOW + s.years) * W;
     el("sun").style.transform = `translate(${px(X)},${px(-altitude - lift * 0.5)})`;
@@ -102,20 +102,21 @@ export function runFilm(root: HTMLElement) {
     disc.width = disc.height = px(D);
     disc.left = px(-D / 2);
     const label = el("sunlabel").style;
+    label.fontSize = px(D);
     label.bottom = px(middle);
     label.width = px(D * 0.8);
-    const passes = beside && under < altitude + D ? span(X - 60 - ledeRight, 0, 60) : 1;
+    const passes = beside && under < altitude + D ? span(X - 60 - wordsRight, 0, 60) : 1;
     label.opacity = (s.ink * (1 - set) * passes).toFixed(3);
     // Until the caption arrives the year stands alone in the middle, and keeps off the edge of the screen.
     const room = D / 2 - 38, nudge = clamp(clamp(X, 44, W - 44) - X, -room, room);
-    label.transform = `translate(${px(nudge - D * 0.4)},${px(words / 2 - ((1 - s.arrived) * caption) / 2)})`;
+    label.transform = `translate(${px(nudge - D * 0.4)},${px(labelled / 2 - ((1 - s.arrived) * caption) / 2)})`;
     el("halo").style.transform = `scale(${(0.86 + 0.14 * s.glow + 0.02 * Math.sin(drift * 1.3)).toFixed(3)})`;
     el("halo2").style.transform = `scale(${(0.6 + 0.4 * s.glow + 0.03 * Math.sin(drift * 1.3 + 0.8)).toFixed(3)})`;
     el("suntag").style.opacity = s.arrived.toFixed(3);
     say("sunyear", String(Math.floor(NOW + s.years)));
     const goal = el("goal").style;
     // The flag flies just under the words, and sinks with them on scroll, so a year on the goal is never behind it.
-    goal.height = px(Math.max(0, low + middle - words / 2 - 6 - set * (D + low + 20) - lift * 0.36));
+    goal.height = px(Math.max(0, low + middle - labelled / 2 - 6 - set * (D + low + 20) - lift * 0.36));
     goal.transform = `translateY(${px(-lift * 0.86)}) scaleY(${Math.max(0.001, s.goal).toFixed(3)})`;
     goal.opacity = s.goal > 0.02 ? (1 - span(p, 0.03, 0.1)).toFixed(3) : "0";
     el("axis").style.transform = `scaleX(${(xAt(NOW + s.years) * Math.max(0, s.down)).toFixed(4)})`;
