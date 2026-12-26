@@ -3,8 +3,8 @@
 /* The scene runs behind the header, 82px tall. */
 .film { margin-top: -82px; }
 /*
-  --ridge is how far down the scene the photograph's ridge stands, with the sun behind it; --tall is the
-  photograph's height, enough to fill the scene from there. --top is where the headline starts and --words
+  --ridge is how far down the scene the photograph's first ridge stands and --at its share of the photograph;
+  --tall is the photograph's height, enough to fill the scene from there. The sun sets behind a nearer row. --top is where the headline starts and --words
   the height of all that stands there: beside the sun where there is room (--clear above the ridge), or over it.
   --g is the ground with its years and figures.
 */
@@ -17,12 +17,13 @@
   --clear: 190px;
   --ridge: calc(0.5 * var(--scene));
   --top: max(100px, calc(var(--ridge) - var(--clear) - var(--words)));
-  --tall: max(66.7vw, calc((var(--ridge) - 82px) / 0.45), calc((var(--scene) - var(--ridge)) / 0.55));
+  --tall: max(66.7vw, calc((var(--ridge) - 82px) / var(--at)), calc((var(--scene) - var(--ridge)) / (1 - var(--at))));
   --side: 0.5;
+  --at: 0.45;
 }
 .stage { position: relative; }
 .hero { position: relative; height: min(820px, 100vh); min-height: 540px; overflow: hidden; background: #fdeacb; isolation: isolate; }
-.photo { position: absolute; max-width: none; width: calc(1.5 * var(--tall)); height: var(--tall); top: calc(var(--ridge) - 0.45 * var(--tall)); left: calc((100% - 1.5 * var(--tall)) * var(--side)); will-change: transform; }
+.photo { position: absolute; max-width: none; width: calc(1.5 * var(--tall)); height: var(--tall); top: calc(var(--ridge) - var(--at) * var(--tall)); left: calc((100% - 1.5 * var(--tall)) * var(--side)); will-change: transform; }
 .light { position: absolute; inset: 0; background: linear-gradient(rgb(255 246 222 / 0.42), rgb(255 240 206 / 0.24) 50%, rgb(255 240 206 / 0) 78%); opacity: 0.25; }
 /* Sets the years and figures apart from the trees behind them. */
 .scrim { position: absolute; inset: auto 0 0; height: calc(var(--g) + 64px); background: linear-gradient(rgb(12 82 71 / 0), rgb(12 82 71 / 0.55) 20%, rgb(12 82 71 / 0.86) 36%, rgb(12 82 71 / 0.95)); }
@@ -33,9 +34,10 @@
 .invite { min-height: 54px; margin-top: clamp(16px, 3.2vh, 32px); padding: 0 32px; font-size: 17px; font-weight: 600; }
 .lede { font-size: clamp(17px, 1.6vw, 21px); text-wrap: balance; }
 .sun { position: absolute; left: 0; bottom: var(--g); width: 0; height: 0; transform: translate(77vw, -60px); }
+/* A round, low sun: warm and matt, never white, so it can be looked at and its year read. */
 .disc { position: absolute; left: -92px; bottom: 0; width: 184px; height: 184px; }
-/* A low sun through haze: warm and matt, never white, so it can be looked at and its year read. */
-.disc::after { content: ""; position: absolute; inset: -10%; background: radial-gradient(circle closest-side, #fff0c8 0, #ffeec2 60%, rgb(255 236 188 / 0.9) 74%, rgb(255 234 184 / 0.55) 85%, rgb(255 233 182 / 0.18) 94%, rgb(255 233 182 / 0) 100%); }
+.disc::after, .closesun { border-radius: 50%; background: linear-gradient(#fff2cd, #ffe5ad); }
+.disc::after { content: ""; position: absolute; inset: 0; }
 .halo, .haloWide { position: absolute; border-radius: 50%; }
 .halo { inset: -60%; background: radial-gradient(circle closest-side, rgb(255 233 182 / 0.45) 40%, rgb(255 233 182 / 0.18) 66%, rgb(255 232 180 / 0)); }
 .haloWide { inset: -170%; background: radial-gradient(circle closest-side, rgb(255 233 184 / 0.28) 20%, rgb(255 234 188 / 0.1) 56%, rgb(255 234 188 / 0)); }
@@ -44,7 +46,7 @@
 .sunlabel { font-size: 184px; }
 .suntag { font-size: 14px; line-height: 18px; white-space: nowrap; }
 .sunyear { font-size: 0.27em; line-height: 1.05; }
-.goal { position: absolute; bottom: var(--g); height: 134px; width: 0; border-left: 1.5px solid #fff; transform-origin: 0 100%; }
+.goal { position: absolute; bottom: var(--g); height: 60px; width: 0; border-left: 1.5px solid #fff; transform-origin: 0 100%; }
 .goal span { position: absolute; right: 0; top: 0; background: var(--primary); color: #fff; padding: 3px 8px; font-size: 11px; line-height: 16px; font-weight: 500; white-space: nowrap; }
 .land { position: absolute; left: 0; right: 0; bottom: 0; height: var(--g); }
 .earth { position: absolute; left: 0; right: 0; top: 0; height: 220vh; background: #0c5247; opacity: 0; }
@@ -130,10 +132,10 @@
 /* Closing */
 .close { --tall: max(1700px, 112vw); --foot: 210px; position: relative; overflow: hidden; background: #fdeacb; padding: clamp(72px, 8vw, 112px) 0 clamp(400px, 34vw, 460px); }
 .closetitle { font-size: clamp(44px, 7vw, 100px); line-height: 1.05; letter-spacing: -0.035em; font-weight: 600; }
-/* Its ridge stands --foot above the end of the page, and the sun comes up behind it. */
-.closephoto { position: absolute; max-width: none; width: calc(1.5 * var(--tall)); height: var(--tall); bottom: calc(var(--foot) - 0.55 * var(--tall)); left: calc(50% - 1.05 * var(--tall)); }
+/* Its third row of trees stands --foot above the end of the page, and the sun comes up behind it. */
+.closephoto { position: absolute; max-width: none; width: calc(1.5 * var(--tall)); height: var(--tall); bottom: calc(var(--foot) - 0.408 * var(--tall)); left: calc(50% - 0.93 * var(--tall)); }
 .closesun { position: absolute; left: calc(50% - 100px); bottom: calc(var(--foot) - 80px); width: 200px; height: 200px; will-change: transform; }
-.closesun::before { content: ""; position: absolute; inset: -130%; background: radial-gradient(circle closest-side, #fff0c8 0, #ffeec2 18%, rgb(255 236 188 / 0.92) 23%, rgb(255 234 184 / 0.6) 28%, rgb(255 233 182 / 0.32) 34%, rgb(255 233 182 / 0.12) 55%, rgb(255 232 180 / 0) 100%); }
+.closesun::before { content: ""; position: absolute; inset: -110%; z-index: -1; background: radial-gradient(circle closest-side, rgb(255 233 182 / 0.6) 30%, rgb(255 233 182 / 0.2) 58%, rgb(255 232 180 / 0)); }
 
 /* A section arrives once; `data-pre` is set only while it waits below the screen. */
 .slide { transition: left 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), width 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
@@ -160,7 +162,8 @@
 @media (max-width: 899px) { .title { white-space: normal; text-wrap: balance; } }
 @media (max-height: 640px) and (min-width: 761px) { .track { --g: 166px; } }
 @media (max-width: 760px) {
-  .track { --g: 218px; --scene: 760px; --clear: 100px; --side: 0.86; --ridge: min(max(0.55 * var(--scene), 100px + var(--words) + var(--clear)), var(--scene) - var(--g) - 24px); }
+  /* No hills to spare below the sun, so it is the third row of trees that stands at --ridge. */
+  .track { --at: 0.517; --g: 218px; --scene: 760px; --clear: 100px; --side: 0.86; --ridge: min(max(0.55 * var(--scene), 100px + var(--words) + var(--clear)), var(--scene) - var(--g) - 24px); }
   .hero { height: 760px; }
   .ledger { padding: 72px 0; }
   .hud { grid-template-columns: 1fr 1fr; gap: 14px 20px; }

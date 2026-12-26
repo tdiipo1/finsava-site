@@ -12,6 +12,13 @@ const LINES = [...ESSENTIAL, ...DISCRETIONARY];
 const SUM = total(LINES);
 const WIDEST = Math.max(...LINES.map((l) => l.monthly));
 
+/** The third row of trees across the photograph, left to right, as shares of its height. The sun sets behind it. */
+const ROW = [0.374, 0.402, 0.438, 0.471, 0.507, 0.552, 0.589, 0.604, 0.599, 0.593, 0.589, 0.581, 0.537, 0.516, 0.516, 0.507, 0.514];
+const rowAt = (x: number) => {
+  const at = clamp(x, 0, 1) * (ROW.length - 1), i = Math.min(Math.floor(at), ROW.length - 2);
+  return mix(ROW[i], ROW[i + 1], at - i);
+};
+
 /** Where the opening scene stands at second `t`. */
 function scene(t: number) {
   const [a, b, c] = PLANS;
@@ -81,14 +88,15 @@ export function runFilm(root: HTMLElement) {
     el("copy").style.transform = `translateY(${px(-lift * 0.22)})`;
     el("light").style.opacity = clamp(s.light + set * 0.6, 0, 1).toFixed(3);
 
-    // The sun stands behind the photograph's ridge, 45% of the way down it.
-    const front = el("front"), ridge = H - G - front.offsetTop - front.offsetHeight * 0.45;
-    const D = clamp(H * 0.21, 138, phone ? 138 : 184), low = ridge - D * 0.3, middle = D * 0.62;
+    // The sun follows the highest of the trees before its year, never so low that the ground darkens it.
+    const front = el("front"), X = xAt(NOW + s.years) * W, D = clamp(H * 0.21, 138, phone ? 138 : 184);
+    const trees = Math.min(...[-0.35, 0, 0.35].map((side) => rowAt((X + D * side - front.offsetLeft) / front.offsetWidth)));
+    const row = Math.max(36, H - G - front.offsetTop - front.offsetHeight * trees);
+    const low = row - D * 0.3, middle = D * 0.62;
     // While it passes behind the words, it keeps its year to itself.
     const words = el("under"), wordsRight = words.offsetLeft + words.offsetWidth, wordsFoot = H - G - words.offsetTop - words.offsetHeight;
     const labelled = el("sunlabel").offsetHeight, caption = el("suntag").offsetHeight;
     const altitude = mix(low - D, low, s.up) + s.arc * 34 - set * (D + low + 20);
-    const X = xAt(NOW + s.years) * W;
     el("sun").style.transform = `translate(${px(X)},${px(-altitude - lift * 0.5)})`;
     const disc = el("disc").style;
     disc.width = disc.height = px(D);
@@ -107,8 +115,8 @@ export function runFilm(root: HTMLElement) {
     el("suntag").style.opacity = s.arrived.toFixed(3);
     say("sunyear", String(Math.floor(NOW + s.years)));
     const goal = el("goal").style;
-    // The flag stands in the hills just below the sun, so a year on the goal is never behind it.
-    goal.height = px(Math.max(24, ridge - 30));
+    // A short flag by the timeline, so a year on the goal is never behind it.
+    goal.height = px(clamp(row - 14, 24, 60));
     goal.transform = `translateY(${px(-lift * 0.86)}) scaleY(${Math.max(0.001, s.goal).toFixed(3)})`;
     goal.opacity = s.goal > 0.02 ? (1 - span(p, 0.03, 0.1)).toFixed(3) : "0";
     el("axis").style.transform = `scaleX(${(xAt(NOW + s.years) * Math.max(0, s.down)).toFixed(4)})`;
