@@ -23,7 +23,7 @@
 .stage { position: relative; }
 .hero { position: relative; height: min(820px, 100vh); min-height: 540px; overflow: hidden; background: #fdeacb; isolation: isolate; }
 .photo { position: absolute; max-width: none; width: calc(1.5 * var(--tall)); height: var(--tall); top: calc(var(--ridge) - 0.45 * var(--tall)); left: calc((100% - 1.5 * var(--tall)) * var(--side)); will-change: transform; }
-.light { position: absolute; inset: 0; background: linear-gradient(rgb(255 250 232 / 0.7), rgb(255 247 222 / 0.4) 50%, rgb(255 247 222 / 0) 78%); opacity: 0.25; }
+.light { position: absolute; inset: 0; background: linear-gradient(rgb(255 246 222 / 0.42), rgb(255 240 206 / 0.24) 50%, rgb(255 240 206 / 0) 78%); opacity: 0.25; }
 /* Sets the years and figures apart from the trees behind them. */
 .scrim { position: absolute; inset: auto 0 0; height: calc(var(--g) + 64px); background: linear-gradient(rgb(12 82 71 / 0), rgb(12 82 71 / 0.55) 20%, rgb(12 82 71 / 0.86) 36%, rgb(12 82 71 / 0.95)); }
 .move { will-change: transform; }
@@ -34,11 +34,11 @@
 .lede { font-size: clamp(17px, 1.6vw, 21px); text-wrap: balance; }
 .sun { position: absolute; left: 0; bottom: var(--g); width: 0; height: 0; transform: translate(77vw, -60px); }
 .disc { position: absolute; left: -92px; bottom: 0; width: 184px; height: 184px; }
-/* Bright to its middle, with no hard edge. */
-.disc::after { content: ""; position: absolute; inset: -16%; background: radial-gradient(circle closest-side, #fff 0 58%, rgb(255 255 250 / 0.94) 68%, rgb(255 253 238 / 0.62) 79%, rgb(255 251 230 / 0.22) 90%, rgb(255 250 226 / 0) 100%); }
+/* A low sun through haze: warm and matt, never white, so it can be looked at and its year read. */
+.disc::after { content: ""; position: absolute; inset: -10%; background: radial-gradient(circle closest-side, #fff0c8 0, #ffeec2 60%, rgb(255 236 188 / 0.9) 74%, rgb(255 234 184 / 0.55) 85%, rgb(255 233 182 / 0.18) 94%, rgb(255 233 182 / 0) 100%); }
 .halo, .haloWide { position: absolute; border-radius: 50%; }
-.halo { inset: -95%; background: radial-gradient(circle closest-side, rgb(255 252 236 / 0.95) 26%, rgb(255 249 224 / 0.45) 54%, rgb(255 247 216 / 0.12) 80%, rgb(255 247 216 / 0)); }
-.haloWide { inset: -240%; background: radial-gradient(circle closest-side, rgb(255 250 228 / 0.6) 9%, rgb(255 248 220 / 0.22) 44%, rgb(255 248 220 / 0)); }
+.halo { inset: -60%; background: radial-gradient(circle closest-side, rgb(255 233 182 / 0.45) 40%, rgb(255 233 182 / 0.18) 66%, rgb(255 232 180 / 0)); }
+.haloWide { inset: -170%; background: radial-gradient(circle closest-side, rgb(255 233 184 / 0.28) 20%, rgb(255 234 188 / 0.1) 56%, rgb(255 234 188 / 0)); }
 .sunlabel { position: absolute; left: 0; bottom: 114px; width: 147px; transform: translate(-74px, 50%); text-align: center; }
 /* The label's own size is the sun's, so the year keeps its share of it. */
 .sunlabel { font-size: 184px; }
@@ -133,7 +133,7 @@
 /* Its ridge stands --foot above the end of the page, and the sun comes up behind it. */
 .closephoto { position: absolute; max-width: none; width: calc(1.5 * var(--tall)); height: var(--tall); bottom: calc(var(--foot) - 0.55 * var(--tall)); left: calc(50% - 1.05 * var(--tall)); }
 .closesun { position: absolute; left: calc(50% - 100px); bottom: calc(var(--foot) - 80px); width: 200px; height: 200px; will-change: transform; }
-.closesun::before { content: ""; position: absolute; inset: -130%; background: radial-gradient(circle closest-side, #fff 0 24%, rgb(255 255 248 / 0.9) 28%, rgb(255 252 236 / 0.55) 34%, rgb(255 249 224 / 0.28) 48%, rgb(255 247 214 / 0) 100%); }
+.closesun::before { content: ""; position: absolute; inset: -130%; background: radial-gradient(circle closest-side, #fff0c8 0, #ffeec2 18%, rgb(255 236 188 / 0.92) 23%, rgb(255 234 184 / 0.6) 28%, rgb(255 233 182 / 0.32) 34%, rgb(255 233 182 / 0.12) 55%, rgb(255 232 180 / 0) 100%); }
 
 /* A section arrives once; `data-pre` is set only while it waits below the screen. */
 .slide { transition: left 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), width 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
