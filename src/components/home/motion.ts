@@ -10,21 +10,6 @@ export const shade = (a: string, b: string, u: number) =>
 /** Must match the media query in home.module.css that turns the scrolling version on. */
 export const FILM = "(prefers-reduced-motion: no-preference) and (max-height: 1500px) and (scripting: enabled)";
 
-/** A ridge line that repeats every half width, so it can drift without a seam. */
-function hill(base: number, waves: [number, number, number][]): string {
-  let d = "M0 200";
-  for (let x = 0; x <= 2400; x += 20) {
-    d += " L" + x + " " + (base + waves.reduce((s, [a, k, f]) => s + a * Math.sin((x / 1200) * k * 2 * Math.PI + f), 0)).toFixed(1);
-  }
-  return d + " L2400 200 Z";
-}
-export const HILLS = [
-  hill(46, [[24, 2, 0.4], [14, 3, 2]]),
-  hill(40, [[22, 1, 1.2], [14, 3, 0.2]]),
-  hill(44, [[24, 2, 2.6], [12, 1, 0]]),
-  hill(70, [[40, 1, 0.6], [22, 3, 1.4]]),
-];
-
 /** The logo's greens, and the interface blue for what can be changed. */
 export const GREEN = "#47907c";
 export const BLUE = "#2563eb";

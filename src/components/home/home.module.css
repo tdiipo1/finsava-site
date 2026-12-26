@@ -3,56 +3,63 @@
 /* The scene runs behind the header, 82px tall. */
 .film { margin-top: -82px; }
 /*
-  --top is where the headline starts: 15px above two fifths of the way down the scene, or above what leaves
-  the words beneath it, the sun and its label (--clear) room above the ground (--g). --words is the height of
-  what stands there.
+  --ridge is how far down the scene the photograph's ridge stands, with the sun behind it; --tall is the
+  photograph's height, enough to fill the scene from there. --top is where the headline starts and --words
+  the height of all that stands there: beside the sun where there is room (--clear above the ridge), or over it.
+  --g is the ground with its years and figures.
 */
 .track {
   position: relative;
-  --g: 196px;
-  --scene: min(820px, 100vh);
+  --g: 178px;
+  --scene: max(540px, min(820px, 100vh));
   --type: clamp(42px, min(6.5vw, 12.5vh), 84px);
   --words: calc(1.04 * var(--type));
-  --clear: 205px;
-  --top: calc(max(112px, min(0.4 * var(--scene), var(--scene) - var(--g) - var(--words) - var(--clear))) - 15px);
+  --clear: 190px;
+  --ridge: calc(0.5 * var(--scene));
+  --top: max(100px, calc(var(--ridge) - var(--clear) - var(--words)));
+  --tall: max(66.7vw, calc((var(--ridge) - 82px) / 0.45), calc((var(--scene) - var(--ridge)) / 0.55));
+  --side: 0.5;
 }
 .stage { position: relative; }
-.hero { position: relative; height: min(820px, 100vh); min-height: 540px; overflow: hidden; background: #cfe5dc; isolation: isolate; }
-.sky, .light { position: absolute; inset: 0; background: linear-gradient(#e3f0eb 0%, #bddccf 40%, #9fcbbb 74%); }
-.light { background: linear-gradient(#edf6f2 0%, #cfe6dc 40%, #86bfac 74%); opacity: 0.25; }
+.hero { position: relative; height: min(820px, 100vh); min-height: 540px; overflow: hidden; background: #fdeacb; isolation: isolate; }
+.photo { position: absolute; max-width: none; width: calc(1.5 * var(--tall)); height: var(--tall); top: calc(var(--ridge) - 0.45 * var(--tall)); left: calc((100% - 1.5 * var(--tall)) * var(--side)); will-change: transform; }
+.light { position: absolute; inset: 0; background: linear-gradient(rgb(255 250 232 / 0.7), rgb(255 247 222 / 0.4) 50%, rgb(255 247 222 / 0) 78%); opacity: 0.25; }
+/* Sets the years and figures apart from the trees behind them. */
+.scrim { position: absolute; inset: auto 0 0; height: calc(var(--g) + 64px); background: linear-gradient(rgb(12 82 71 / 0), rgb(12 82 71 / 0.55) 20%, rgb(12 82 71 / 0.86) 36%, rgb(12 82 71 / 0.95)); }
 .move { will-change: transform; }
-.cloud { position: absolute; left: 0; top: calc(82px + (var(--top) - 82px) * 0.52); transform: translateX(120px); }
-.cloudFar { composes: cloud; top: calc(82px + (var(--top) - 82px) * 0.14); transform: translateX(820px); }
-.hill { position: absolute; left: 0; width: 200%; max-width: none; display: block; will-change: transform; }
 .head { padding-top: var(--top); }
 .title { font-size: var(--type); line-height: 1.04; letter-spacing: -0.04em; font-weight: 600; white-space: nowrap; }
 .under { width: fit-content; margin-top: clamp(10px, 2vh, 20px); }
 .invite { min-height: 54px; margin-top: clamp(16px, 3.2vh, 32px); padding: 0 32px; font-size: 17px; font-weight: 600; }
 .lede { font-size: clamp(17px, 1.6vw, 21px); text-wrap: balance; }
 .sun { position: absolute; left: 0; bottom: var(--g); width: 0; height: 0; transform: translate(77vw, -60px); }
-.disc { position: absolute; left: -84px; bottom: 0; width: 168px; height: 168px; border-radius: 50%; background: #fff; }
-.halo, .haloWide { position: absolute; inset: -34%; border-radius: 50%; background: rgb(255 255 255 / 0.28); }
-.haloWide { inset: -72%; background: rgb(255 255 255 / 0.18); }
-.sunlabel { position: absolute; left: 0; bottom: 101px; width: 134px; transform: translate(-67px, 50%); text-align: center; }
+.disc { position: absolute; left: -92px; bottom: 0; width: 184px; height: 184px; }
+/* Bright to its middle, with no hard edge. */
+.disc::after { content: ""; position: absolute; inset: -16%; background: radial-gradient(circle closest-side, #fff 0 58%, rgb(255 255 250 / 0.94) 68%, rgb(255 253 238 / 0.62) 79%, rgb(255 251 230 / 0.22) 90%, rgb(255 250 226 / 0) 100%); }
+.halo, .haloWide { position: absolute; border-radius: 50%; }
+.halo { inset: -95%; background: radial-gradient(circle closest-side, rgb(255 252 236 / 0.95) 26%, rgb(255 249 224 / 0.45) 54%, rgb(255 247 216 / 0.12) 80%, rgb(255 247 216 / 0)); }
+.haloWide { inset: -240%; background: radial-gradient(circle closest-side, rgb(255 250 228 / 0.6) 9%, rgb(255 248 220 / 0.22) 44%, rgb(255 248 220 / 0)); }
+.sunlabel { position: absolute; left: 0; bottom: 114px; width: 147px; transform: translate(-74px, 50%); text-align: center; }
 /* The label's own size is the sun's, so the year keeps its share of it. */
-.sunlabel { font-size: 168px; }
+.sunlabel { font-size: 184px; }
 .suntag { font-size: 14px; line-height: 18px; white-space: nowrap; }
-.sunyear { font-size: 0.28em; line-height: 1.05; }
-.goal { position: absolute; bottom: var(--g); height: 134px; width: 0; border-left: 2px solid #fff; transform-origin: 0 100%; }
+.sunyear { font-size: 0.27em; line-height: 1.05; }
+.goal { position: absolute; bottom: var(--g); height: 134px; width: 0; border-left: 1.5px solid #fff; transform-origin: 0 100%; }
 .goal span { position: absolute; right: 0; top: 0; background: var(--primary); color: #fff; padding: 3px 8px; font-size: 11px; line-height: 16px; font-weight: 500; white-space: nowrap; }
 .land { position: absolute; left: 0; right: 0; bottom: 0; height: var(--g); }
-.earth { position: absolute; left: 0; right: 0; top: 0; height: 220vh; background: #0c5247; }
+.earth { position: absolute; left: 0; right: 0; top: 0; height: 220vh; background: #0c5247; opacity: 0; }
+.earth::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 120px; background: linear-gradient(rgb(12 82 71 / 0), #0c5247); }
 .ground { position: absolute; inset: 0; color: #fff; }
-.axisRest { position: absolute; left: 0; right: 0; top: 14px; height: 1px; background: #47907c; }
+.axisRest { position: absolute; left: 0; right: 0; top: 14px; height: 1px; background: rgb(255 255 255 / 0.4); }
 .axis { position: absolute; left: 0; width: 100%; top: 13px; height: 3px; background: #fff; transform-origin: 0 50%; transform: scaleX(0.78); }
 .tick { position: absolute; top: 24px; transform: translateX(-50%); font-family: var(--font-mono); font-size: 13px; color: #d3e8e0; }
 .hudwrap { composes: wrap from "../site.module.css"; position: absolute; left: 0; right: 0; bottom: 40px; }
 .hud { display: grid; grid-template-columns: 1.5fr 1fr 1fr 0.6fr auto; gap: 16px 32px; align-items: start; }
-.onGreen { color: #b5d8cb; white-space: nowrap; }
+.onGreen { color: #d3e8e0; white-space: nowrap; }
 .hudfig { margin-top: 4px; font-size: clamp(25px, 2.6vw, 36px); line-height: 1.1; }
 .hudtext { margin-top: 6px; font-size: clamp(16px, 1.5vw, 20px); line-height: 1.35; font-weight: 500; }
 .hudctl { display: flex; gap: 10px; align-self: end; }
-.round { width: 44px; height: 44px; border-radius: 50%; border: 1px solid #6dbba3; color: #fff; display: inline-flex; align-items: center; justify-content: center; }
+.round { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgb(255 255 255 / 0.6); color: #fff; display: inline-flex; align-items: center; justify-content: center; }
 .round:hover { background: #17654f; }
 .hudctl .round:focus-visible { outline-color: #fff; }
 .bob { animation: bob 2.2s ease-in-out infinite; }
@@ -121,9 +128,12 @@
 
 
 /* Closing */
-.close { position: relative; overflow: hidden; background: linear-gradient(#e3f0eb 0%, #bddccf 55%, #8cc3b1 100%); padding: clamp(72px, 8vw, 112px) 0 clamp(340px, 34vw, 440px); }
+.close { --tall: max(1700px, 112vw); --foot: 210px; position: relative; overflow: hidden; background: #fdeacb; padding: clamp(72px, 8vw, 112px) 0 clamp(400px, 34vw, 460px); }
 .closetitle { font-size: clamp(44px, 7vw, 100px); line-height: 1.05; letter-spacing: -0.035em; font-weight: 600; }
-.closesun { position: absolute; left: 50%; bottom: 60px; width: clamp(200px, 20vw, 280px); aspect-ratio: 1; margin-left: clamp(-140px, -10vw, -100px); border-radius: 50%; background: #fff; box-shadow: 0 0 0 40px rgb(255 255 255 / 0.28), 0 0 0 90px rgb(255 255 255 / 0.16); will-change: transform; }
+/* Its ridge stands --foot above the end of the page, and the sun comes up behind it. */
+.closephoto { position: absolute; max-width: none; width: calc(1.5 * var(--tall)); height: var(--tall); bottom: calc(var(--foot) - 0.55 * var(--tall)); left: calc(50% - 1.05 * var(--tall)); }
+.closesun { position: absolute; left: calc(50% - 100px); bottom: calc(var(--foot) - 80px); width: 200px; height: 200px; will-change: transform; }
+.closesun::before { content: ""; position: absolute; inset: -130%; background: radial-gradient(circle closest-side, #fff 0 24%, rgb(255 255 248 / 0.9) 28%, rgb(255 252 236 / 0.55) 34%, rgb(255 249 224 / 0.28) 48%, rgb(255 247 214 / 0) 100%); }
 
 /* A section arrives once; `data-pre` is set only while it waits below the screen. */
 .slide { transition: left 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), width 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
@@ -140,14 +150,17 @@
   .row { height: clamp(29px, 4.7vh, 42px); }
   .hud { grid-template-columns: 1.2fr auto auto auto auto; gap: 16px 28px; }
 }
-/* Two lines of headline, and the sun passes beneath the line under it. */
-@media (max-width: 899px) {
-  .title { white-space: normal; text-wrap: balance; }
-  .track { --words: calc(2.08 * var(--type) + 64px); }
+/* Two lines of headline, and the words stand over the sun, never beside it. */
+@media (max-width: 960px) {
+  .track {
+    --words: calc(2.08 * var(--type) + 142px); --clear: 112px;
+    --ridge: min(max(0.5 * var(--scene), 100px + var(--words) + var(--clear)), var(--scene) - var(--g) - 24px);
+  }
 }
-@media (max-height: 640px) and (min-width: 761px) { .track { --g: 172px; --clear: 195px; } }
+@media (max-width: 899px) { .title { white-space: normal; text-wrap: balance; } }
+@media (max-height: 640px) and (min-width: 761px) { .track { --g: 166px; } }
 @media (max-width: 760px) {
-  .track { --g: 218px; --clear: 147px; --scene: 760px; --words: calc(2.08 * var(--type) + 142px); }
+  .track { --g: 218px; --scene: 760px; --clear: 100px; --side: 0.86; --ridge: min(max(0.55 * var(--scene), 100px + var(--words) + var(--clear)), var(--scene) - var(--g) - 24px); }
   .hero { height: 760px; }
   .ledger { padding: 72px 0; }
   .hud { grid-template-columns: 1fr 1fr; gap: 14px 20px; }
@@ -165,7 +178,7 @@
   .figs { gap: 28px 20px; grid-template-columns: 1fr 1fr; }
 }
 /* No room for the button and the sun together: the same button stands in the header. */
-@media (max-width: 760px) and (max-height: 655px) and (prefers-reduced-motion: no-preference) { .invite { display: none; } }
+@media (max-width: 760px) and (max-height: 655px) and (prefers-reduced-motion: no-preference) { .invite { display: none; } .track { --words: calc(2.08 * var(--type) + 64px); } }
 @media (prefers-reduced-motion: reduce) {
   .slide, .grow, .pop, .draw, .rise { transition: none; }
   .bob { animation: none; }

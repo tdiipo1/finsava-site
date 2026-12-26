@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { DISCRETIONARY, ESSENTIAL, GOAL, type Line, total, usd } from "@/lib/lifestyle-plan";
-import { CLOUD } from "../PageTop";
+import ScenePhoto from "../Scene";
 import { runFilm, xAt } from "./film";
-import { BLUE, GREEN, HILLS } from "./motion";
+import { BLUE, GREEN } from "./motion";
 import site from "../site.module.css";
 import s from "./home.module.css";
 
@@ -32,12 +32,9 @@ export default function Film() {
       <div className={s.track} data-a="track">
         <div className={s.stage} data-a="stage">
           <section className={s.hero} data-a="hero">
-            <div className={s.sky} />
+            <ScenePhoto className={s.photo} name="photo" />
             <div className={s.light} data-a="light" />
-            <Cloud className={s.cloud} name="cloud1" width={230} height={64} opacity={0.5} />
-            <Cloud className={s.cloudFar} name="cloud2" width={150} height={42} opacity={0.4} />
 
-            <Hill name="hill1" path={HILLS[0]} fill="#6dbba3" height={190} />
             <div className={`${s.sun} ${s.move}`} data-a="sun">
               <div className={s.disc} data-a="disc">
                 <div className={`${s.halo} ${s.move}`} data-a="halo" />
@@ -48,7 +45,9 @@ export default function Film() {
                 <div className={`text-figure ${s.sunyear}`} data-a="sunyear">2052</div>
               </div>
             </div>
-            {/* In front of the sun, so its glow never pales the headline; the nearer hills still cover it. */}
+            <ScenePhoto front className={s.photo} name="front" />
+            <div className={s.scrim} data-a="scrim" />
+            {/* In front of the sun, so its glow never pales the headline. */}
             <div className={`${s.copy} ${s.move}`} data-a="copy">
               <div className={`${site.wrap} ${s.head}`}>
                 <h1 className={s.title}>Will your lifestyle let you retire?</h1>
@@ -59,13 +58,10 @@ export default function Film() {
               </div>
             </div>
 
-            <Hill name="hill2" path={HILLS[1]} fill="#47907c" height={142} />
-            <Hill name="hill3" path={HILLS[2]} fill="#17654f" height={92} />
             <div className={`${s.goal} ${s.move}`} data-a="goal" style={{ left: percent(xAt(GOAL + 0.5)) }}><span>Goal {GOAL}</span></div>
 
             <div className={`${s.land} ${s.move}`} data-a="land">
-              <svg className={s.hill} data-a="hill4" aria-hidden="true" viewBox="0 0 2400 200" preserveAspectRatio="none" style={{ bottom: "calc(100% - 2px)", height: 34 }}><path d={HILLS[3]} fill="#0c5247" /></svg>
-              <div className={s.earth} />
+              <div className={s.earth} data-a="earth" />
               <div className={s.ground} data-a="ground">
                 <div className={s.axisRest} />
                 <div className={s.axis} data-a="axis" />
@@ -133,18 +129,6 @@ export default function Film() {
         <div id="today" className={s.anchor} />
       </div>
     </div>
-  );
-}
-
-function Cloud({ className, name, width, height, opacity }: { className: string; name: string; width: number; height: number; opacity: number }) {
-  return <svg className={`${className} ${s.move}`} data-a={name} aria-hidden="true" width={width} height={height} viewBox="0 0 230 64"><path d={CLOUD} fill="#fff" opacity={opacity} /></svg>;
-}
-
-function Hill({ name, path, fill, height }: { name: string; path: string; fill: string; height: number }) {
-  return (
-    <svg className={s.hill} data-a={name} aria-hidden="true" viewBox="0 0 2400 200" preserveAspectRatio="none" style={{ bottom: "calc(var(--g) - 2px)", height: `calc(${height}px * var(--k, 1))` }}>
-      <path d={path} fill={fill} />
-    </svg>
   );
 }
 

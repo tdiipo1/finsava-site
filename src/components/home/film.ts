@@ -58,7 +58,7 @@ export function runFilm(root: HTMLElement) {
   const filmQuery = window.matchMedia(FILM);
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
   let film = filmQuery.matches, paused = false;
-  let t = 0, drift = 0, last = 0, roll = 0, was: number | undefined, k = "", raf = 0, covered = false;
+  let t = 0, drift = 0, last = 0, raf = 0, covered = false;
 
   const onFilm = () => {
     film = filmQuery.matches;
@@ -73,29 +73,21 @@ export function runFilm(root: HTMLElement) {
   function paintScene(p: number, W: number, H: number) {
     const s = scene(calm.matches ? 7.6 : t), phone = W <= 760;
     const G = el("land").offsetHeight, lift = ease(span(p, 0.01, 0.26)) * (H - G + 60), set = ease(span(p, 0, 0.16));
-    // The hills pass faster while the years are running.
-    roll += Math.abs(s.years - (was ?? s.years)) * (s.up > 0.05 ? 0.004 : 0);
-    was = s.years;
-    const go = (n: string, secs: number, pace: number, m: number) => {
-      el(n).style.transform = `translate(${(-((drift / secs + roll * pace) % 1) * 50).toFixed(3)}%,${px(-lift * m)})`;
-    };
-    go("hill1", 160, 0.5, 0.45); go("hill2", 110, 1, 0.68); go("hill3", 80, 1.7, 0.86); go("hill4", 60, 2.4, 0);
     el("land").style.transform = `translateY(${px(-lift)})`;
     el("ground").style.opacity = (1 - span(p, 0.04, 0.12)).toFixed(3);
+    for (const n of ["photo", "front"]) el(n).style.transform = `translateY(${px(-lift * 0.3)})`;
+    el("earth").style.opacity = span(p, 0.02, 0.14).toFixed(3);
+    el("scrim").style.opacity = (1 - span(p, 0.1, 0.2)).toFixed(3);
     el("copy").style.transform = `translateY(${px(-lift * 0.22)})`;
     el("light").style.opacity = clamp(s.light + set * 0.6, 0, 1).toFixed(3);
 
-    // Everything between the headline and the ground scales to the room there is.
-    // Where the sun only ever rests clear of the words under the headline, it may stand beside them.
-    const words = el("under"), wordsRight = words.offsetLeft + words.offsetWidth;
-    const beside = xAt(GOAL) * W - 90 > wordsRight;
-    const under = H - G - words.offsetTop - words.offsetHeight, free = beside ? H - G - words.offsetTop + 8 : under;
-    const nextK = clamp(free / 320, 0.45, 1).toFixed(3);
-    if (k !== nextK) el("stage").style.setProperty("--k", (k = nextK));
-    // The year and its caption sit inside the sun, above the hills that cover its foot.
-    const D = clamp(free * 0.72, 116, phone ? 132 : 168), low = clamp(free - D - 8, 10, 62), middle = D * 0.6;
+    // The sun stands behind the photograph's ridge, 45% of the way down it.
+    const front = el("front"), ridge = H - G - front.offsetTop - front.offsetHeight * 0.45;
+    const D = clamp(H * 0.21, 138, phone ? 138 : 184), low = ridge - D * 0.3, middle = D * 0.62;
+    // While it passes behind the words, it keeps its year to itself.
+    const words = el("under"), wordsRight = words.offsetLeft + words.offsetWidth, wordsFoot = H - G - words.offsetTop - words.offsetHeight;
     const labelled = el("sunlabel").offsetHeight, caption = el("suntag").offsetHeight;
-    const altitude = mix(-D - 10, low, s.up) + s.arc * clamp(free - low - D - 8, 0, 90) - set * (D + low + 20);
+    const altitude = mix(low - D, low, s.up) + s.arc * 34 - set * (D + low + 20);
     const X = xAt(NOW + s.years) * W;
     el("sun").style.transform = `translate(${px(X)},${px(-altitude - lift * 0.5)})`;
     const disc = el("disc").style;
@@ -105,7 +97,7 @@ export function runFilm(root: HTMLElement) {
     label.fontSize = px(D);
     label.bottom = px(middle);
     label.width = px(D * 0.8);
-    const passes = beside && under < altitude + D ? span(X - 60 - wordsRight, 0, 60) : 1;
+    const passes = wordsFoot < altitude + middle + labelled / 2 ? span(X - 60 - wordsRight, 0, 60) : 1;
     label.opacity = (s.ink * (1 - set) * passes).toFixed(3);
     // Until the caption arrives the year stands alone in the middle, and keeps off the edge of the screen.
     const room = D / 2 - 38, nudge = clamp(clamp(X, 44, W - 44) - X, -room, room);
@@ -115,8 +107,8 @@ export function runFilm(root: HTMLElement) {
     el("suntag").style.opacity = s.arrived.toFixed(3);
     say("sunyear", String(Math.floor(NOW + s.years)));
     const goal = el("goal").style;
-    // The flag flies just under the words, and sinks with them on scroll, so a year on the goal is never behind it.
-    goal.height = px(Math.max(0, low + middle - labelled / 2 - 6 - set * (D + low + 20) - lift * 0.36));
+    // The flag stands in the hills just below the sun, so a year on the goal is never behind it.
+    goal.height = px(Math.max(24, ridge - 30));
     goal.transform = `translateY(${px(-lift * 0.86)}) scaleY(${Math.max(0.001, s.goal).toFixed(3)})`;
     goal.opacity = s.goal > 0.02 ? (1 - span(p, 0.03, 0.1)).toFixed(3) : "0";
     el("axis").style.transform = `scaleX(${(xAt(NOW + s.years) * Math.max(0, s.down)).toFixed(4)})`;
@@ -124,10 +116,6 @@ export function runFilm(root: HTMLElement) {
     say("spending", usd(Math.round(s.spend)));
     say("portfolio", usd(Math.round(s.portfolio / 1000) * 1000));
     say("age", String(Math.floor(AGE + s.years)));
-    ["cloud1", "cloud2"].forEach((n, i) => {
-      const w = W + 300, x = ((drift * (9 + i * 5) + (i ? 0.62 : 0.12) * w) % w) - 240;
-      el(n).style.transform = `translate(${px(x)},${px(-lift * 0.3)})`;
-    });
   }
 
   function paintSplit(p: number, top: number, left: number, W: number, H: number) {
